@@ -1,9 +1,10 @@
+import { grok, llmsTxt, parseStories } from './_lib.js';
 // POST {company} -> LaunchVault-style breakdown, researched live by Grok (web + X search).
 const PROMPT = (company) => `Research the startup "${company}" using web search and X search. Focus on founder posts on X with real numbers (MRR, users, revenue), TrustMRR / Stripe-verified pages, launches, pricing changes and pivots.
 
 Return ONLY a JSON object, no markdown, matching exactly:
 {"company":string,"url":string,"one_liner":string,
-"stats":[{"label":string,"value":string,"kind":"verified"|"claimed"|"estimate","source":string}],
+"stats":[{"label":string,"value":string,"kind":"verified"|"claimed"|"estimate","label":"Verified"|"Live"|"Wayback"|"Claimed"|"Sources differ"|"Couldn't verify"|"Estimate","source":string}],
 "timeline":[{"date":"YYYY-MM","event":string,"metric":number|null,"metric_label":string|null}],
 "moves":[{"title":string,"detail":string}],
 "fact_check":[{"claim":string,"finding":string,"status":"verified"|"couldn't verify"|"differs"}],
@@ -19,22 +20,12 @@ export default async function handler(req, res) {
   if (!process.env.XAI_API_KEY) return res.status(500).json({ error: 'XAI_API_KEY is not set.' });
 
   try {
-    const r = await fetch('https://api.x.ai/v1/responses', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.XAI_API_KEY}` },
-      body: JSON.stringify({
-        model: process.env.XAI_MODEL || 'grok-4.7',
-        input: [{ role: 'user', content: PROMPT(company) }],
-        tools: [{ type: 'web_search' }, { type: 'x_search' }],
-      }),
-    });
-    const data = await r.json();
-    if (!r.ok) return res.status(502).json({ error: data?.error?.message || data?.error || `Grok error ${r.status}` });
-    const text = data.output_text ?? (data.output || [])
-      .filter((o) => o.type === 'message').flatMap((o) => o.content || [])
-      .map((c) => c.text || '').join('');
-    const json = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
-    return res.status(200).json(json);
+    // Ground in LaunchVault's own verified numbers when we already covered this company.
+    const known = parseStories(await llmsTxt().catch(() => '')).find((x) => x.company.toLowerCase() === company.toLowerCase() || x.slug === company.toLowerCase().replace(/\s+/g, '-'));
+    const ground = known ? `
+
+LaunchVault already checked this company: ${known.metric_label}: ${known.mrr_display} (${known.verdict_label}, ${known.date}), source ${known.blogUrl}. Use this as the headline stat and include it in sources.` : '';
+    return res.status(200).json(await grok(PROMPT(company) + ground));
   } catch (e) {
     return res.status(502).json({ error: 'Research failed: ' + e.message });
   }

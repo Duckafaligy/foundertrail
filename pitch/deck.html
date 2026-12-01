@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FounderTrail Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Colours from LaunchVault site/assets/new/base.css (Vault theme) */
+:root{
+  --bg:#07070A;--surf:#0E0E13;--night:#0B0B0F;
+  --ink:#FFFFFF;--text:rgba(255,255,255,.78);--muted:rgba(255,255,255,.64);--faint:rgba(255,255,255,.56);
+  --line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.06);--alt:rgba(255,255,255,.04);
+  --ember:#FF4D1F;--mint:#00C27A;--ok:#3BE0A0;--violet:#7B5CFF;
+  --glass:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.035) 55%,rgba(255,255,255,.05) 100%);
+  --glass-edge:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04),inset 0 0 0 1px rgba(255,255,255,.07),0 24px 48px -24px rgba(0,0,0,.65);
+  --out:cubic-bezier(.22,1,.36,1);
+  --f:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--f);overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;padding:112px 144px 120px;display:flex;flex-direction:column;
+  opacity:0;transform:translateY(14px);pointer-events:none;
+  background:radial-gradient(1200px 700px at 85% 110%,rgba(255,77,31,.07),transparent 60%),var(--bg)}
+.ready .slide{transition:opacity .6s var(--out),transform .6s var(--out)}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.02}
+h1{font-size:128px}
+h2{font-size:76px;max-width:1400px}
+em{font-style:italic;color:var(--ember)}
+.lead{font-size:30px;line-height:1.45;color:var(--text);max-width:1080px;margin-top:32px;font-weight:400}
+.glass{background:var(--glass);box-shadow:var(--glass-edge);border-radius:24px}
+.mono{font-family:var(--mono)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:600;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.t-ver{color:var(--ok);background:rgba(0,194,122,.12)}
+.t-cla{color:rgba(255,255,255,.72);background:rgba(255,255,255,.08)}
+.t-est{color:#A99BFF;background:rgba(123,92,255,.14)}
+.t-no{color:#FF8A6B;background:rgba(255,77,31,.12)}
+.mark{display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px;letter-spacing:-.02em}
+.mark svg{width:40px;height:40px}
+.foot{position:absolute;left:144px;bottom:56px;display:flex;align-items:center;gap:12px;font-size:20px;color:var(--faint);font-weight:500}
+.foot svg{width:22px;height:22px}
+#count{position:fixed;right:24px;bottom:18px;font:500 14px var(--mono);color:var(--faint);letter-spacing:.04em;z-index:5;user-select:none}
+
+.s4,.s5,.s6{justify-content:center;padding-bottom:160px}
+.foot{transition:opacity .4s}.first .foot{opacity:0}
+
+/* 1 title */
+.s1{justify-content:center}
+.s1 .bgchart{position:absolute;left:0;right:0;bottom:0;height:520px;opacity:.9}
+.s1 h1{max-width:1500px;margin-top:56px}
+.s1 .lead{max-width:960px}
+.s1 .meta{display:flex;gap:16px;margin-top:56px}
+.pill{font-size:20px;font-weight:500;color:var(--text);padding:12px 22px;border-radius:999px;background:var(--alt);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* 2 problem */
+.s2 .grid{display:grid;grid-template-columns:600px 1fr;gap:80px;margin-top:64px;flex:1}
+.big{font-size:280px;font-weight:800;letter-spacing:-.06em;line-height:.85}
+.big small{display:block;font-size:30px;letter-spacing:-.01em;font-weight:500;color:var(--text);margin-top:28px;line-height:1.35}
+.feed{display:flex;flex-direction:column;gap:14px}
+.vid{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:center;padding:18px 24px 18px 18px}
+.thumb{height:68px;border-radius:12px;background:linear-gradient(135deg,#1b1b22,#121217);position:relative;overflow:hidden}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.vid b{font-size:24px;font-weight:600;display:block}
+.vid span{font-size:18px;color:var(--faint)}
+.vid:nth-child(n+3){opacity:.55}.vid:nth-child(n+4){opacity:.3}
+.pains{display:flex;gap:40px;margin-top:40px}
+.pains p{font-size:24px;line-height:1.4;color:var(--text);max-width:520px;padding-left:20px;border-left:3px solid var(--ember)}
+
+/* 3 solution */
+.s3{padding-top:80px}
+.s3 h2{font-size:64px}
+.app{margin-top:40px;flex:1;padding:32px 36px;display:grid;grid-template-columns:1fr 470px;grid-template-rows:auto auto 1fr;gap:20px 32px;min-height:0}
+.search{grid-column:1/3;display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:16px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px var(--line)}
+.search .q{font-size:26px;font-weight:600;flex:1}
+.search .st{font-size:18px;color:var(--ok);font-family:var(--mono)}
+.stats{grid-column:1/3;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{padding:14px 20px;border-radius:16px;background:var(--alt);box-shadow:inset 0 0 0 1px var(--line2);display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.stat span:not(.tag){grid-column:1/3}
+.stat b{font-size:21px;font-weight:600}
+.stat span:not(.tag){font-size:17px;color:var(--faint)}
+.chartcard{padding:22px 24px 12px;border-radius:18px;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px var(--line2);display:flex;flex-direction:column;min-height:0}
+.chartcard h3,.side h3{font-size:24px;font-weight:700;letter-spacing:-.015em}
+.chartcard .note{font-size:15px;color:var(--faint);margin-left:auto;font-weight:500}
+.chartcard svg{width:100%;flex:1;margin-top:8px}
+.side{display:flex;flex-direction:column;gap:14px;min-height:0}
+.side section{padding:16px 22px;border-radius:18px;background:var(--alt);box-shadow:inset 0 0 0 1px var(--line2)}
+.side ol,.side ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.side li{font-size:19px;color:var(--text);display:flex;gap:12px;align-items:flex-start;line-height:1.35}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ember);color:#07070A;font:700 15px var(--f);display:grid;place-items:center}
+.box{flex:none;width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 2px rgba(59,224,160,.7);margin-top:2px}
+.fc{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:19px;color:var(--text);line-height:1.35}
+
+/* 4 why grok */
+.s4 .flow{display:grid;grid-template-columns:1fr 70px 1.25fr 70px 1fr;align-items:stretch;margin-top:72px}
+.node{padding:32px;display:flex;flex-direction:column;gap:14px}
+.node .k{font:500 18px var(--mono);color:var(--faint)}
+.node b{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.node p{font-size:21px;color:var(--text);line-height:1.45}
+.arrow{display:grid;place-items:center}
+.arrow svg{width:46px}
+.tools{display:flex;gap:12px;flex-wrap:wrap}
+.tool{font:500 20px var(--mono);padding:10px 16px;border-radius:12px;background:rgba(255,77,31,.12);color:#FF8A6B}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.legend div{padding:24px 28px;border-radius:20px;background:var(--alt);box-shadow:inset 0 0 0 1px var(--line2)}
+.legend p{font-size:21px;color:var(--text);line-height:1.45;margin-top:14px}
+
+/* 5 business */
+.s5 .tiers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:56px}
+.tier{padding:32px;display:flex;flex-direction:column;gap:12px}
+.tier .n{font-size:24px;font-weight:600;color:var(--text)}
+.tier .p{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.tier .p small{font-size:24px;font-weight:500;color:var(--faint);letter-spacing:0}
+.tier p{font-size:21px;color:var(--text);line-height:1.45}
+.tier.hot{box-shadow:var(--glass-edge),inset 0 0 0 2px rgba(255,77,31,.7)}
+.traction{margin-top:40px;display:grid;grid-template-columns:420px 1fr;gap:48px;align-items:start}
+.traction h3{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.traction h3 span{display:block;font-size:21px;font-weight:400;color:var(--faint);margin-top:12px;letter-spacing:0;line-height:1.45}
+.tr{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px}
+.tr div{display:flex;gap:14px;align-items:flex-start;font-size:22px;color:var(--text);line-height:1.4}
+.tr svg{flex:none;width:26px;height:26px;margin-top:2px}
+
+/* 6 ask */
+.s6 .grid{display:grid;grid-template-columns:1fr 760px;gap:96px;margin-top:64px;align-items:start}
+.asks{display:flex;flex-direction:column;gap:26px}
+.asks>div{display:flex;gap:22px;align-items:flex-start}
+.asks .num{width:44px;height:44px;font-size:21px;margin-top:-2px}
+.asks b{font-size:32px;font-weight:700;letter-spacing:-.02em;display:block}
+.asks span:not(.num){font-size:22px;color:var(--text);line-height:1.45;display:block;margin-top:6px}
+.try{padding:44px}
+.try h3{font-size:44px;font-weight:800;letter-spacing:-.03em}
+.field{margin-top:28px;display:flex;align-items:center;gap:16px;padding:22px 26px;border-radius:18px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px var(--line),0 0 0 6px rgba(255,77,31,.08)}
+.field svg{width:28px;height:28px;flex:none}
+.field span{font-size:28px;color:var(--faint);flex:1}
+.field i{width:3px;height:34px;background:var(--ember);border-radius:2px}
+.url{display:block;margin-top:28px;font:500 30px var(--mono);color:var(--ink);text-decoration:none}
+.url:hover{color:var(--ember)}
+.try p{margin-top:14px;font-size:21px;color:var(--faint)}
+
+@media (prefers-reduced-motion:reduce){.ready .slide{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- shared logo mark: a trail line with an end dot -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#FF4D1F"/><path d="M8 29 L15 23 L20 25.5 L32 12" fill="none" stroke="#07070A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="12" r="3.4" fill="#07070A"/></symbol>
+  <symbol id="chk" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="rgba(0,194,122,.16)"/><path d="M8 13.5l3.2 3.2L18.5 9" fill="none" stroke="#3BE0A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<!-- 1 -->
+<section class="slide s1">
+  <svg class="bgchart" viewBox="0 0 1920 520" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4D1F" stop-opacity=".16"/><stop offset="1" stop-color="#FF4D1F" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 470 L260 455 L520 440 L700 380 L880 360 L1040 372 L1180 330 L1360 290 L1520 210 L1700 150 L1920 90 L1920 520 L0 520Z" fill="url(#g1)"/>
+    <path d="M0 470 L260 455 L520 440 L700 380 L880 360 L1040 372 L1180 330 L1360 290 L1520 210 L1700 150 L1920 90" fill="none" stroke="#FF4D1F" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <div class="mark"><svg><use href="#logo"/></svg>FounderTrail</div>
+  <h1>Any startup's story, <em>researched</em> in 60&nbsp;seconds.</h1>
+  <p class="lead">Type a name. Grok searches the web and X live and hands back the numbers, the moves that made them, and what you could copy.</p>
+  <div class="meta"><span class="pill">Spun off LaunchVault</span><span class="pill">Powered by Grok</span><span class="pill mono">foundertrail-ai.vercel.app</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide s2">
+  <h2>You watched 100 videos. You still don't know <em>what they did.</em></h2>
+  <div class="grid">
+    <div class="big">100<small>shallow "how I hit $10k MRR" videos, and not one receipt between them.</small></div>
+    <div class="feed">
+      <div class="vid glass"><div class="thumb"><svg viewBox="0 0 120 68"><path d="M8 58 L40 50 L70 30 L112 10" fill="none" stroke="#FF4D1F" stroke-width="3" stroke-linecap="round"/></svg></div><div><b>How I hit $10k MRR</b><span>Screenshot of a dashboard, no source</span></div><span class="tag t-cla">Claimed</span></div>
+      <div class="vid glass"><div class="thumb"><svg viewBox="0 0 120 68"><path d="M8 58 L50 44 L80 36 L112 14" fill="none" stroke="#FF4D1F" stroke-width="3" stroke-linecap="round"/></svg></div><div><b>I quit my job, here's my journey</b><span>The result, none of the moves</span></div><span class="tag t-cla">Claimed</span></div>
+      <div class="vid glass"><div class="thumb"><svg viewBox="0 0 120 68"><path d="M8 50 L44 52 L76 26 L112 18" fill="none" stroke="#FF4D1F" stroke-width="3" stroke-linecap="round"/></svg></div><div><b>Steal my exact SaaS playbook</b><span>Ends with a course link</span></div><span class="tag t-cla">Claimed</span></div>
+      <div class="vid glass"><div class="thumb"><svg viewBox="0 0 120 68"><path d="M8 56 L40 40 L76 44 L112 12" fill="none" stroke="#FF4D1F" stroke-width="3" stroke-linecap="round"/></svg></div><div><b>My whole founder story</b><span>Fourteen minutes, zero dates</span></div><span class="tag t-cla">Claimed</span></div>
+    </div>
+  </div>
+  <div class="pains">
+    <p>Numbers are never checked. A screenshot isn't a source.</p>
+    <p>You see where they ended up, not the launches and price changes that moved the line.</p>
+    <p>Nothing tells a 16-year-old what to do on Monday.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide s3">
+  <h2>One name in. A <em>researched</em> breakdown out.</h2>
+  <div class="app glass">
+    <div class="search">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <span class="q">Any startup</span><span class="st">Researched on the web + X in about 60 s</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>Revenue</b><span class="tag t-ver">Verified</span><span>Matched by a public source</span></div>
+      <div class="stat"><b>Users</b><span class="tag t-cla">Claimed</span><span>Founder's own post, linked</span></div>
+      <div class="stat"><b>Traffic</b><span class="tag t-est">Estimate</span><span>Modelled, shown as a range</span></div>
+      <div class="stat"><b>A quote</b><span class="tag t-no">Couldn't verify</span><span>No public source matched</span></div>
+    </div>
+    <div class="chartcard">
+      <div style="display:flex;align-items:baseline;gap:16px"><h3>Why the line moved</h3><span class="note">Illustrative shape, not real data</span></div>
+      <svg viewBox="0 0 1000 380" role="img" aria-label="Revenue line chart with three numbered event markers">
+        <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4D1F" stop-opacity=".28"/><stop offset="1" stop-color="#FF4D1F" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="rgba(255,255,255,.06)" stroke-width="1"><path d="M0 110H1000M0 200H1000M0 290H1000"/></g>
+        <path d="M0 350H1000" stroke="rgba(255,255,255,.18)" stroke-width="1.5" stroke-dasharray="2 6"/>
+        <g stroke="rgba(255,255,255,.22)" stroke-width="1.5" stroke-dasharray="3 5"><path d="M240 322V48M540 272V48M720 200V48"/></g>
+        <path d="M0 340 L80 336 L160 330 L240 322 L300 290 L360 272 L420 274 L480 286 L540 272 L600 236 L660 210 L720 200 L780 158 L860 118 L940 88 L992 70 L992 380 L0 380Z" fill="url(#g3)"/>
+        <path d="M0 340 L80 336 L160 330 L240 322 L300 290 L360 272 L420 274 L480 286 L540 272 L600 236 L660 210 L720 200 L780 158 L860 118 L940 88 L992 70" fill="none" stroke="#FF4D1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="992" cy="70" r="7" fill="#FF4D1F"/>
+        <g font-family="Geist,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="#07070A">
+          <circle cx="240" cy="30" r="17" fill="#FF4D1F"/><text x="240" y="36">1</text>
+          <circle cx="540" cy="30" r="17" fill="#FF4D1F"/><text x="540" y="36">2</text>
+          <circle cx="720" cy="30" r="17" fill="#FF4D1F"/><text x="720" y="36">3</text>
+        </g>
+        <g fill="#FFFFFF" stroke="#07070A" stroke-width="3"><circle cx="240" cy="322" r="6"/><circle cx="540" cy="272" r="6"/><circle cx="720" cy="200" r="6"/></g>
+      </svg>
+    </div>
+    <div class="side">
+      <section><h3>Key moves</h3><ol>
+        <li><span class="num">1</span>Launch post goes up on X</li>
+        <li><span class="num">2</span>Pricing changes, the line dips, then climbs</li>
+        <li><span class="num">3</span>A second product brings a new crowd</li>
+      </ol></section>
+      <section><h3>Copy it at 15-20</h3><ul>
+        <li><span class="box"></span>Ship one small free tool first</li>
+        <li><span class="box"></span>Post your numbers in public, every week</li>
+        <li><span class="box"></span>Change price only once people pay</li>
+      </ul></section>
+      <section style="padding-bottom:16px"><h3>Sources</h3><div class="fc" style="color:var(--faint)">Every claim links to where it came from.</div></section>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide s4">
+  <h2>Founders post their numbers on X. <em>Grok</em> reads them live.</h2>
+  <div class="flow">
+    <div class="node glass"><span class="k">You type</span><b>Any startup's name</b><p>No sign-up wall to try it. One field, one button.</p></div>
+    <div class="arrow"><svg viewBox="0 0 46 20"><path d="M2 10h38M32 3l8 7-8 7" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="node glass" style="box-shadow:var(--glass-edge),inset 0 0 0 2px rgba(255,77,31,.55)"><span class="k">xAI Responses API</span><b>Grok searches the web and X at the same time</b><div class="tools"><span class="tool">web_search</span><span class="tool">x_search</span></div><p>Revenue posts, launch threads and price changes live on X first. A search engine finds them late or never.</p></div>
+    <div class="arrow"><svg viewBox="0 0 46 20"><path d="M2 10h38M32 3l8 7-8 7" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="node glass"><span class="k">About 60 seconds later</span><b>A breakdown with every number labelled</b><p>Stats, the chart, key moves, fact check, checklist, sources.</p></div>
+  </div>
+  <div class="legend">
+    <div><span class="tag t-ver">Verified</span><p>An independent public source agrees, like a payment-verified revenue board.</p></div>
+    <div><span class="tag t-cla">Claimed</span><p>The founder said it. We show it, link the post, and say so.</p></div>
+    <div><span class="tag t-no">Couldn't verify</span><p>Never "lied". We say what public numbers show, and nothing more.</p></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide s5">
+  <h2>Free to start. Cheap to keep. <em>Schools</em> buy seats.</h2>
+  <div class="tiers">
+    <div class="tier glass"><span class="n">Free</span><span class="p">$0</span><p>5 breakdowns a month. Enough to get hooked on real numbers.</p></div>
+    <div class="tier glass hot"><span class="n">Builder</span><span class="p">$9-15<small> /mo</small></span><p>For teens and early-20s builders who research a startup every week.</p></div>
+    <div class="tier glass"><span class="n">Clubs and incubators</span><span class="p">B2B</span><p>Seats for school entrepreneurship clubs and incubators, one bill.</p></div>
+  </div>
+  <div class="traction">
+    <h3>Built on LaunchVault, already live.<span>FounderTrail is the instant version of LaunchVault's hand-checked founder stories.</span></h3>
+    <div class="tr">
+      <div><svg><use href="#chk"/></svg>A live site at launchvault.ca</div>
+      <div><svg><use href="#chk"/></svg>A daily routine that auto-publishes verified stories</div>
+      <div><svg><use href="#chk"/></svg>A community chat with AI moderation</div>
+      <div><svg><use href="#chk"/></svg>A public repo for the verification format</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide s6">
+  <h2>Help us put the <em>real story</em> in front of every young builder.</h2>
+  <div class="grid">
+    <div class="asks">
+      <div><span class="num">1</span><div><b>Grok API credits</b><span>So the free plan stays free while we grow.</span></div></div>
+      <div><span class="num">2</span><div><b>Intros to clubs and incubators</b><span>School entrepreneurship clubs and incubators for our first B2B pilots.</span></div></div>
+      <div><span class="num">3</span><div><b>Your vote today</b><span>And one startup you want us to break down next.</span></div></div>
+    </div>
+    <div class="try glass">
+      <h3>Try it: type any startup.</h3>
+      <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>The startup you keep hearing about</span><i></i></div>
+      <a class="url" href="https://foundertrail-ai.vercel.app" target="_blank" rel="noopener">foundertrail-ai.vercel.app</a>
+      <p>Researched in about 60 seconds, every number labelled.</p>
+    </div>
+  </div>
+</section>
+
+<div class="foot"><svg><use href="#logo"/></svg>FounderTrail</div>
+</div>
+<div id="count"></div>
+
+<script>
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')],count=document.getElementById('count');
+let i=Math.min(Math.max((parseInt(location.hash.slice(1))||1)-1,0),slides.length-1);
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`}
+function go(n){i=Math.min(Math.max(n,0),slides.length-1);slides.forEach((s,k)=>s.classList.toggle('on',k===i));count.textContent=`${i+1} / ${slides.length}`;stage.classList.toggle('first',i===0);history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+});
+addEventListener('click',e=>{if(e.target.closest('a'))return;go(e.clientX<innerWidth/3?i-1:i+1)});
+fit();go(i);requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+</script>
+</body>
+</html>
