@@ -7,43 +7,50 @@
    "label": "Monthly recurring revenue",
    "value": "$78,740",
    "kind": "verified",
-   "source": "https://trustmrr.com/startup/codedex"
+   "source": "https://trustmrr.com/startup/codedex",
+   "evidence": "Verified"
   },
   {
    "label": "Revenue, all-time",
    "value": "$1,570,827",
    "kind": "verified",
-   "source": "https://trustmrr.com/startup/codedex"
+   "source": "https://trustmrr.com/startup/codedex",
+   "evidence": "Verified"
   },
   {
    "label": "Active subscriptions",
    "value": "6,289",
    "kind": "verified",
-   "source": "https://trustmrr.com/startup/codedex"
+   "source": "https://trustmrr.com/startup/codedex",
+   "evidence": "Verified"
   },
   {
    "label": "Revenue, last 12 months",
    "value": "$885,474",
    "kind": "verified",
-   "source": "https://trustmrr.com/startup/codedex.md"
+   "source": "https://trustmrr.com/startup/codedex.md",
+   "evidence": "Verified"
   },
   {
    "label": "Revenue in Oct 2026",
    "value": "$65,681",
    "kind": "verified",
-   "source": "https://trustmrr.com/startup/codedex.md"
+   "source": "https://trustmrr.com/startup/codedex.md",
+   "evidence": "Verified"
   },
   {
    "label": "Club price",
    "value": "$9.99 / month, billed yearly",
    "kind": "verified",
-   "source": "https://www.codedex.io/pricing"
+   "source": "https://www.codedex.io/pricing",
+   "evidence": "Live"
   },
   {
    "label": "Learners (site claim)",
    "value": "2m+",
    "kind": "claimed",
-   "source": "https://www.codedex.io/pricing"
+   "source": "https://www.codedex.io/pricing",
+   "evidence": "Claimed"
   }
  ],
  "timeline": [

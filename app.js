@@ -8,6 +8,7 @@
   const ymLabel = d => { const [y, m] = String(d).split("-"); return m ? `${MON[+m - 1] || ""} ${y}`.trim() : y; };
   const ymNum = d => { const [y, m] = String(d).split("-").map(Number); return y * 12 + ((m || 1) - 1); };
   const money = n => n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : n >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n)}`;
+  const EVID = new Set(["Verified", "Live", "Wayback", "Claimed", "Sources differ", "Couldn't verify", "Estimate"]);
   const KIND = { verified: "Verified", claimed: "Claimed", estimate: "Estimate" };
   const STATUS = { verified: ["Verified", "k-verified"], differs: ["Differs", "k-differs"], "couldn't verify": ["Couldn't verify", "k-couldnt"] };
 
@@ -126,7 +127,8 @@
     const label = (tl.find(t => t.metric_label) || {}).metric_label || "Revenue";
     const stats = (d.stats || []).map(s => {
       const k = KIND[s.kind] ? s.kind : "estimate", src = safeUrl(s.source);
-      return `<div class="stat"><span class="tag k-${k}">${KIND[k]}</span><span class="v">${esc(s.value)}</span><span class="l">${esc(s.label)}</span>${src ? `<a class="s" href="${esc(src)}" target="_blank" rel="noopener">${esc(host(src))}</a>` : s.source ? `<span class="s">${esc(s.source)}</span>` : ""}</div>`;
+      const ev = s.evidence || (EVID.has(s.label) ? s.label : KIND[k]), name = EVID.has(s.label) ? (s.name || "") : s.label;
+      return `<div class="stat"><span class="tag k-${k}">${esc(ev)}</span><span class="v">${esc(s.value)}</span><span class="l">${esc(name)}</span>${src ? `<a class="s" href="${esc(src)}" target="_blank" rel="noopener">${esc(host(src))}</a>` : s.source ? `<span class="s">${esc(s.source)}</span>` : ""}</div>`;
     }).join("");
     const events = tl.map((t, i) => `<li data-i="${i}"><span class="n">${i + 1}</span><span class="d">${esc(ymLabel(t.date))}</span><span class="t">${esc(t.event)}${typeof t.metric === "number" ? `<span class="m">${money(t.metric)}</span>` : ""}</span></li>`).join("");
     const moves = (d.moves || []).map(m => `<li><b>${esc(m.title)}</b><p>${esc(m.detail)}</p></li>`).join("");

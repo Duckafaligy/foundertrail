@@ -7,31 +7,36 @@
    "label": "Monthly recurring revenue",
    "value": "$491,324",
    "kind": "verified",
-   "source": "https://trustmrr.com/startup/postiz"
+   "source": "https://trustmrr.com/startup/postiz",
+   "evidence": "Verified"
   },
   {
    "label": "Revenue, all-time",
    "value": "$2,198,315",
    "kind": "verified",
-   "source": "https://trustmrr.com/startup/postiz"
+   "source": "https://trustmrr.com/startup/postiz",
+   "evidence": "Verified"
   },
   {
    "label": "Active subscriptions",
    "value": "14,463",
    "kind": "verified",
-   "source": "https://trustmrr.com/startup/postiz"
+   "source": "https://trustmrr.com/startup/postiz",
+   "evidence": "Verified"
   },
   {
    "label": "GitHub stars",
    "value": "41,810",
    "kind": "verified",
-   "source": "https://github.com/gitroomhq/postiz-app"
+   "source": "https://github.com/gitroomhq/postiz-app",
+   "evidence": "Live"
   },
   {
    "label": "Starting price",
    "value": "$29/mo",
    "kind": "verified",
-   "source": "https://web.archive.org/web/20240921002655/https://postiz.com/pricing"
+   "source": "https://web.archive.org/web/20240921002655/https://postiz.com/pricing",
+   "evidence": "Wayback"
   }
  ],
  "timeline": [
@@ -115,7 +120,7 @@
   },
   {
    "date": "2026-11",
-   "event": "$484,632 a month. Read from Stripe by TrustMRR.",
+   "event": "$491,324 a month. Read from Stripe by TrustMRR.",
    "metric": 491324,
    "metric_label": "Monthly revenue"
   }
@@ -149,7 +154,7 @@
  "fact_check": [
   {
    "claim": "Monthly recurring revenue",
-   "finding": "TrustMRR reads it straight from Stripe: $484,632, updated Nov 28 2026.",
+   "finding": "TrustMRR reads it straight from Stripe: $491,324, updated Nov 30 2026.",
    "status": "verified"
   },
   {
@@ -168,8 +173,8 @@
    "status": "couldn't verify"
   },
   {
-   "claim": "$186K (Sep 2026) to $484K (Nov 2026)",
-   "finding": "Public numbers show $186,713 (Sep 2026, Postiz blog) and $484,632 MRR (Nov 28 2026, TrustMRR). We couldn't verify what drove the jump.",
+   "claim": "$186K (Sep 2026) to $491K (Nov 2026)",
+   "finding": "Public numbers show $186,713 (Sep 2026, Postiz blog) and $491,324 MRR (Nov 30 2026, TrustMRR). We couldn't verify what drove the jump.",
    "status": "couldn't verify"
   },
   {

@@ -7,31 +7,36 @@
    "label": "MRR",
    "value": "$228,390",
    "kind": "verified",
-   "source": "https://trustmrr.com/startup/rezi"
+   "source": "https://trustmrr.com/startup/rezi",
+   "evidence": "Verified"
   },
   {
    "label": "Revenue in Oct 2026",
    "value": "$216,471",
    "kind": "verified",
-   "source": "https://trustmrr.com/startup/rezi"
+   "source": "https://trustmrr.com/startup/rezi",
+   "evidence": "Verified"
   },
   {
    "label": "Revenue, all-time",
    "value": "$10,649,505",
    "kind": "verified",
-   "source": "https://trustmrr.com/startup/rezi"
+   "source": "https://trustmrr.com/startup/rezi",
+   "evidence": "Verified"
   },
   {
    "label": "Users (Rezi's homepage claim)",
    "value": "4.5M",
    "kind": "claimed",
-   "source": "https://web.archive.org/web/20261012004025/https://rezi.ai/"
+   "source": "https://web.archive.org/web/20261012004025/https://rezi.ai/",
+   "evidence": "Claimed"
   },
   {
    "label": "First product price",
    "value": "about $9.69",
    "kind": "claimed",
-   "source": "https://www.starterstory.com/stories/ai-powered-free-ats-resume-builder"
+   "source": "https://www.starterstory.com/stories/ai-powered-free-ats-resume-builder",
+   "evidence": "Claimed"
   }
  ],
  "timeline": [
