@@ -109,6 +109,8 @@
   const svg16 = p => `<svg viewBox="0 0 16 16" aria-hidden="true">${p}</svg>`;
   const handle = u => { try { const x = new URL(u), seg = x.pathname.split("/").filter(Boolean)[0]; return seg && !/^(watch|status|in|p|posts|shorts)$/.test(seg) ? "@" + seg.replace(/^@/, "") : host(u); } catch { return host(u); } };
 
+  const GO_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6.5 4H12v5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const PLAY_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9l7-4.5z" fill="currentColor"/></svg>';
   function mediaHtml(m) {
     const links = (Array.isArray(m.links) ? m.links : []).filter(l => l && safeUrl(l.url));
     const vids = [], cards = [], socials = [], seen = new Set();
@@ -120,16 +122,18 @@
       else if (!socials.some(x => handle(x.url) === handle(l.url))) socials.push(l);
     });
     const vHtml = vids.length ? `<div class="vids${vids.length > 1 ? " multi" : ""}">${vids.slice(0, 4).map(v => `<button type="button" class="vid" data-yt="${esc(v.id)}" aria-label="Play ${esc(v.title || "video")}">
-        <span class="vid-img"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9l7-4.5z" fill="currentColor"/></svg></span></span>
-        ${v.title ? `<span class="vid-t">${esc(v.title)}</span>` : ""}</button>`).join("")}</div>` : "";
+        <span class="vid-img"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="play">${PLAY_SVG}</span></span>
+        <span class="vid-t">${esc(v.title || "Watch on YouTube")}</span></button>`).join("")}</div>` : "";
     const cHtml = cards.slice(0, 4).map(l => { const u = safeUrl(l.url); return `<a class="lcard" href="${esc(u)}" target="_blank" rel="noopener" data-unfurl="${esc(u)}">
         <span class="lc-img"></span><span class="lc-txt"><b>${esc(l.title || host(u))}</b><span class="lc-d">${esc(l.note || "")}</span><span class="lc-h">${esc(host(u))}</span></span></a>`; }).join("");
+    // accounts: a row you can read and tap, not a grey chip
     const sHtml = socials.length ? `<div class="socials">${socials.slice(0, 6).map(l => { const u = safeUrl(l.url), h = host(u), n = SOC.find(([re]) => re.test(h));
-        return `<a class="soc" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(n ? n[1] : h)}">${svg16(n ? n[2] : LINK_SVG)}${esc(handle(u))}</a>`; }).join("")}</div>` : "";
+        return `<a class="soc" href="${esc(u)}" target="_blank" rel="noopener"><span class="soc-ic">${svg16(n ? n[2] : LINK_SVG)}</span><span class="soc-txt"><span class="soc-h">${esc(handle(u))}</span><span class="soc-n">${esc(n ? n[1] : h)}</span></span><span class="soc-go">${GO_SVG}</span></a>`; }).join("")}</div>` : "";
     const lessons = (Array.isArray(m.lessons) ? m.lessons : []).filter(l => l && safeUrl(l.url)).slice(0, 3);
-    const lHtml = lessons.length ? `<div class="lv"><p class="lv-h"><span class="lv-mark">LV</span>From LaunchVault</p><div class="lv-row">${lessons.map(l => { const u = safeUrl(l.url);
+    const lHtml = lessons.length ? `<div class="lv"><p class="lv-h"><span class="lv-mark">LV</span>The written story on LaunchVault</p><div class="lv-row">${lessons.map(l => { const u = safeUrl(l.url);
         return `<a class="lv-card" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(l.title || "LaunchVault breakdown")}</b>${l.summary ? `<span>${esc(l.summary)}</span>` : ""}<em>${esc(host(u))}</em></a>`; }).join("")}</div></div>` : "";
-    return vHtml + (cHtml ? `<div class="lcards">${cHtml}</div>` : "") + sHtml + lHtml;
+    const body = vHtml + (cHtml ? `<div class="lcards">${cHtml}</div>` : "") + sHtml + lHtml;
+    return body ? `<div class="media"><p class="media-h">Where to go next</p>${body}</div>` : "";
   }
 
   // offline samples: media from the sample's own sources
@@ -160,9 +164,19 @@
     const p = m.reply ? plain(m.reply).split(/\n+/) : [m.bd.one_liner, ...(m.bd.moves || []).map(x => x.title + ". " + x.detail), ...(m.bd.copy_it || []).slice(0, 3)];
     return p.filter(Boolean);
   }
-  const mountReads = () => log.querySelectorAll(".read:empty").forEach(el => {
-    try { el.append(FTVoice.readBack(readParts(cur.msgs[+el.dataset.read]))); } catch (err) { console.warn("voice", err); }
-  });
+  // Talk mode reads the new answer itself, so no "read it to me" control; Text mode keeps the small manual one
+  let autoRead = false;
+  const talking = () => { try { return !!(V().mode && FTVoice.mode() === "talk"); } catch { return false; } };
+  const mountReads = () => {
+    const last = cur ? cur.msgs.length - 1 : -1;
+    log.querySelectorAll(".read:empty").forEach(el => {
+      const i = +el.dataset.read;
+      const auto = autoRead && i === last && talking();
+      try { el.append(FTVoice.readBack(readParts(cur.msgs[i]), auto ? { auto: true } : undefined)); }
+      catch (err) { console.warn("voice", err); }
+    });
+    autoRead = false;
+  };
   const watchMedia = () => log.querySelectorAll("[data-unfurl]:not([data-w])").forEach(a => { a.dataset.w = 1; unfurl(a); }); // ponytail: eager, max 4 per reply; add an IntersectionObserver if replies get long
   // broken images: hide the video card, or drop a preview image so the text card stays
   document.addEventListener("error", e => {
@@ -204,6 +218,7 @@
     scrollEnd(false);
   }
   function append(m) {
+    autoRead = m.role === "assistant" && !m.error;
     cur.msgs.push(m);
     log.insertAdjacentHTML("beforeend", msgHtml(m, cur.msgs.length - 1));
     chatEl.classList.add("started");
@@ -365,13 +380,20 @@
   const LOGOS = { postiz: "postiz.svg", codedex: "codedex.png", rezi: "rezi.png", habitkit: "habitkit.png", capgo: "capgo.png", cartboss: "cartboss.png", apiframe: "apiframe.png", beardbrand: "beardbrand.png", simpleanalytics: "simpleanalytics.png", boothie: "boothie.png", mindset: "mindset.png", gojiberry: "gojiberry.png", dmchamp: "dmchamp.png", aeoengine: "aeoengine.png" };
   const initial = c => esc((String(c || "?").trim()[0] || "?").toUpperCase());
   const mono = c => `<span class="logo mono" aria-hidden="true">${initial(c)}</span>`;
-  // cover art where we have it, otherwise a gradient field with the logo, otherwise a monogram
-  function art(company) {
+  // the logo tile that sits under the cover on the slim cards
+  function logoTile(company) {
     const k = key(company), logo = LOGOS[k] ? `assets/logos/${LOGOS[k]}` : "";
-    const badge = logo ? `<span class="art-badge"><img src="${esc(logo)}" alt="" loading="lazy" data-mono="${esc(company)}"></span>` : "";
+    return logo ? `<span class="logo" aria-hidden="true"><img src="${esc(logo)}" alt="" loading="lazy" data-mono="${esc(company)}"></span>` : mono(company);
+  }
+  // cover art where we have it, otherwise a gradient field with the logo, otherwise a monogram
+  function art(company, badged = true) {
+    const k = key(company), logo = LOGOS[k] ? `assets/logos/${LOGOS[k]}` : "";
+    const badge = logo && badged ? `<span class="art-badge"><img src="${esc(logo)}" alt="" loading="lazy" data-mono="${esc(company)}"></span>` : "";
     if (COVERS.includes(k)) {
       return `<span class="art has-cover" aria-hidden="true"><picture><source srcset="assets/covers/${k}.webp" type="image/webp"><img src="assets/covers/${k}.png" alt="" loading="lazy" data-cover="1"></picture>${badge}</span>`;
     }
+    // badged === false: the card prints its own logo tile, so the field stays clean
+    if (!badged) return `<span class="art art-grad" aria-hidden="true"></span>`;
     if (logo) return `<span class="art art-grad" aria-hidden="true"><img class="art-logo" src="${esc(logo)}" alt="" loading="lazy" data-mono="${esc(company)}"></span>`;
     return `<span class="art art-grad" aria-hidden="true"><span class="art-mono">${initial(company)}</span></span>`;
   }
@@ -379,11 +401,16 @@
   /* ---------- homepage ---------- */
   function renderStarters() {
     const html = STARTERS.map(s => `<button type="button" class="scard" data-ask="${esc(s.q)}">
-      ${art(s.company)}
-      <span class="sc-co">${esc(s.company)}</span>
-      <span class="sc-num"><b class="num">${esc(s.value)}</b><span class="sc-lab">${esc(s.label)}</span></span>
-      ${pill(s.ev)}
-      <span class="sc-q">${esc(s.q)}</span></button>`).join("");
+      ${art(s.company, false)}
+      <span class="sc-in">
+        ${logoTile(s.company)}
+        <span class="sc-mid">
+          <span class="sc-co">${esc(s.company)}</span>
+          <span class="sc-num"><b class="num" data-count="${esc(s.value)}">${esc(s.value)}</b><span class="sc-lab">${esc(s.label)}</span></span>
+          ${pill(s.ev)}
+        </span>
+        <span class="sc-q">${esc(s.q)}</span>
+      </span></button>`).join("");
     document.querySelectorAll("[data-starters]").forEach(el => { el.innerHTML = html; });
   }
 
@@ -425,10 +452,27 @@
     reveal();
     loadStories();
   }
+  // a headline number counts up once, the first time it scrolls into view
+  function countUp(root) {
+    if (reduced()) return;
+    root.querySelectorAll("[data-count]:not([data-counted])").forEach(el => {
+      el.dataset.counted = "1";
+      const m = /^([^0-9]*)([0-9][0-9,]*)(.*)$/.exec(el.dataset.count || "");
+      const target = m ? +m[2].replace(/,/g, "") : 0;
+      if (!target || target > 1e9) return;
+      const t0 = performance.now();
+      const step = now => {
+        const pr = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - pr, 3);
+        el.textContent = m[1] + Math.round(target * e).toLocaleString("en-US") + m[3];
+        if (pr < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
   function reveal() {
     const els = [...document.querySelectorAll(".reveal:not(.in)")];
     if (reduced() || !("IntersectionObserver" in window)) return els.forEach(e => e.classList.add("in"));
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); countUp(e.target); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     els.forEach(e => io.observe(e));
   }
   async function loadStories() {
@@ -482,6 +526,8 @@
     const body = $("#sheetBody");
     body.innerHTML = "";
     try { fill(body); } catch (e) { console.warn("sheet", e); body.textContent = "That panel couldn't load."; }
+    // a panel that prints its own heading (playbook.js) keeps it; ours drops to a screen-reader label
+    $("#sheet").toggleAttribute("data-own-title", !!body.querySelector(":scope > h1, :scope > h2, :scope > header > h2"));
     $("#sheet").hidden = false;
     document.body.classList.add("sheeted");
     $("#sheet").querySelector("[data-close]").focus?.();
@@ -512,17 +558,23 @@
   function themeBody(body) {
     const ok = !!SK();
     const now = skinId();
-    body.innerHTML = `<div class="skins">${skinList().map(s => `<button type="button" class="skin${s.id === now ? " on" : ""}" data-skin="${esc(s.id)}"${ok ? "" : " disabled"}>
+    body.innerHTML = `<p class="sheet-group">Theme UI</p>
+      <div class="skins">${skinList().map(s => `<button type="button" class="skin${s.id === now ? " on" : ""}" data-skin="${esc(s.id)}"${ok ? "" : " disabled"}>
         <span class="sw sw-${esc(s.id)}"><i></i><i></i><i></i></span>
         <span class="sk-name">${esc(s.name || s.id)}</span>
         <span class="sk-cur">${s.id === now ? "Current" : "Use"}</span></button>`).join("")}</div>
       ${flavourHtml()}
-      <p class="sheet-note">${ok ? "The look is saved on this device." : "Themes aren't loaded in this build, so the switch is off."}</p>`;
+      <p class="sheet-note">${ok ? "The look is saved on this device." : "Themes aren't loaded in this build, so the switch is off."}</p>
+      <details class="adv"><summary>API \u00b7 advanced</summary>
+        <p class="sheet-note adv-note">The knobs on the API wrapper. What you set here is sent as the playbook field on every request, and the panel below shows the JSON body and a curl example.</p>
+        <div id="pbMount"></div></details>`;
+    mountPlaybook(body.querySelector("#pbMount"));
   }
-  const refreshTheme = () => { if (!$("#sheet").hidden && $("#sheetTitle").textContent === "Theme UI") themeBody($("#sheetBody")); };
+  const refreshTheme = () => { if (!$("#sheet").hidden && $("#sheetTitle").textContent === "Settings") themeBody($("#sheetBody")); };
 
-  function playbookBody(body) {
-    if (window.FTPlaybook && typeof FTPlaybook.mount === "function") return FTPlaybook.mount(body);
+  // the playbook is the API wrapper's knobs: it lives inside Settings, under Advanced
+  function mountPlaybook(body) {
+    if (window.FTPlaybook && typeof FTPlaybook.mount === "function") { try { return FTPlaybook.mount(body); } catch (e) { console.warn("playbook", e); } }
     body.innerHTML = '<p class="sheet-note">The playbook panel isn\'t loaded in this build. Answers use the default shape.</p>';
   }
 
@@ -543,6 +595,7 @@
   document.addEventListener("click", e => {
     const t = e.target;
     if (t.closest("[data-close]")) return closeSheet();
+    if (t.closest("[data-settings]")) return openSheet("Settings", themeBody);
     if (t.closest("[data-go=app]")) return newChat();
     const ex = t.closest("[data-ex]");
     if (ex) {
@@ -607,8 +660,7 @@
   $(".lmark").addEventListener("click", e => { e.preventDefault(); $("#land").scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" }); });
   $("#menu").addEventListener("click", openDrawer);
   $("#scrim").addEventListener("click", closeDrawer);
-  $("#settingsBtn").addEventListener("click", () => openSheet("Theme UI", themeBody));
-  $("#playbookBtn").addEventListener("click", () => openSheet("Playbook", playbookBody));
+  // every settings control (sidebar row, mobile bar, landing nav) opens the one panel
   $("#trendsBtn").addEventListener("click", loadTrends);
   $("#storyFind").addEventListener("input", e => drawStories(e.target.value));
   document.addEventListener("keydown", e => { if (e.key === "Escape") { if ($("#sheet").hidden) closeDrawer(); else closeSheet(); } });
@@ -633,22 +685,79 @@
     catch (err) { console.warn("voice", err); }
   }
 
-  // background drift: one isolated layer, custom properties only. Swap #ftbg's innards for a fluid effect later.
+  /* ---------- living background: dot field + light pools, one rAF loop ---------- */
+  // ponytail: a capped particle field; raise DOTS if a denser sky is wanted
   (() => {
-    const bg = $("#ftbg");
-    if (!bg || reduced()) return;
-    let x = innerWidth / 2, y = innerHeight * .38, raf = 0;
-    addEventListener("pointermove", e => {
-      x = e.clientX; y = e.clientY;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        bg.style.setProperty("--mx", (x / innerWidth * 100).toFixed(2) + "%");
-        bg.style.setProperty("--my", (y / innerHeight * 100).toFixed(2) + "%");
-        bg.style.setProperty("--dx", ((x / innerWidth - .5) * 60).toFixed(1) + "px");
-        bg.style.setProperty("--dy", ((y / innerHeight - .5) * 60).toFixed(1) + "px");
-      });
-    }, { passive: true });
+    const bg = $("#ftbg"), cv = $("#ftdots");
+    const ctx = cv && cv.getContext ? cv.getContext("2d") : null;
+    const still = reduced();
+    const DOTS = innerWidth < 700 ? 70 : 170;
+    let w = 0, h = 0, dpr = 1, dots = [];
+    function size() {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      w = innerWidth; h = innerHeight;
+      if (!ctx) return;
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    const seed = () => {
+      dots = Array.from({ length: DOTS }, () => ({
+        x: Math.random(), y: Math.random(),
+        r: 0.5 + Math.random() * 1.3,
+        a: 0.18 + Math.random() * 0.55,
+        s: 0.1 + Math.random() * 0.5,          // depth: parallax and drift speed
+      }));
+    };
+    size(); seed();
+    addEventListener("resize", () => { size(); draw(0, 0, 0); }, { passive: true });
+
+    // the field is denser and brighter at the top of the page, and fades downward
+    function draw(px, py, sy) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        const x = ((d.x * w + px * d.s * 40 + w) % w);
+        const y = ((d.y * h + py * d.s * 28 - sy * d.s * 0.25) % h + h) % h;
+        const fade = 1 - Math.min(1, (y / h) * 0.72) - Math.min(0.5, sy / 2600);
+        if (fade <= 0.02) continue;
+        ctx.globalAlpha = d.a * fade;
+        ctx.fillStyle = d.s > 0.45 ? "#F4F2EE" : "#C9C6E6";
+        ctx.beginPath();
+        ctx.arc(x, y, d.r, 0, 6.283);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    if (!bg || still) return draw(0, 0, 0);
+
+    let tx = 0, ty = 0, ax = 0, ay = 0, bx = 0, by = 0, sy = 0, ss = 0, el = 0, last = 0;
+    addEventListener("pointermove", e => { tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
+    document.addEventListener("scroll", e => { const t = e.target; sy = (t && t.scrollTop) || 0; }, { passive: true, capture: true });
+    const set = (k, v) => bg.style.setProperty(k, v);
+    let raf = 0;
+    const frame = now => {
+      const dt = last ? Math.min(50, now - last) : 16; last = now; el += dt / 1000;
+      ax += (tx - ax) * .05; ay += (ty - ay) * .05;
+      bx += (tx - bx) * .02; by += (ty - by) * .02;
+      ss += (sy - ss) * .07;
+      const d1x = Math.sin(el * .11) * 48, d1y = Math.cos(el * .085) * 38;
+      const d2x = Math.cos(el * .07) * 56, d2y = Math.sin(el * .055) * 44;
+      set("--ax", (ax * 150 + d1x).toFixed(1) + "px");
+      set("--ay", (ay * 110 + d1y - ss * .05).toFixed(1) + "px");
+      set("--bx", (bx * -90 + d2x).toFixed(1) + "px");
+      set("--by", (by * -70 + d2y - ss * .1).toFixed(1) + "px");
+      set("--cx", (ax * -48 + d2x * .5).toFixed(1) + "px");
+      set("--cy", (ay * -34 + d1y * .4 - ss * .16).toFixed(1) + "px");
+      set("--gl", (.92 + Math.sin(el * .3) * .08).toFixed(3));
+      draw(ax + Math.sin(el * .05) * .4, ay + Math.cos(el * .04) * .4, ss);
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    document.addEventListener("visibilitychange", () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden) { last = 0; raf = requestAnimationFrame(frame); }
+    });
   })();
 
   syncDot();

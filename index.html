@@ -15,12 +15,14 @@
 <link rel="stylesheet" href="playbook.css">
 </head>
 <body class="on-land">
-<div id="ftbg" aria-hidden="true"><i></i><i></i></div>
+<div id="ftbg" aria-hidden="true"><i></i><i></i><i></i><i></i><canvas id="ftdots"></canvas></div>
 
 <main class="land" id="land">
   <header class="lnav">
-    <a class="lmark" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 23 L13 16 L18 19 L26 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>FounderTrail</a>
-    <button type="button" class="btn btn-go" data-go="app">Dashboard</button>
+    <div class="lnav-in">
+      <a class="lmark" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 23 L13 16 L18 19 L26 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>FounderTrail</a>
+      <div class="lnav-act"><button type="button" class="icon sm" data-settings aria-label="Settings" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M12.5 3.5l-1.3 1.3M4.8 11.2l-1.3 1.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button><button type="button" class="btn btn-go" data-go="app">Dashboard</button></div>
+    </div>
   </header>
 
   <section class="lhero">
@@ -30,39 +32,93 @@
     <div class="lhero-voice" id="landVoice"></div>
   </section>
 
-  <section class="sec reveal" id="landStart">
-    <div class="sec-head"><div>
-      <h2>Four trails already walked</h2>
-      <p class="sec-sub">Pick one to see the moves, the numbers we could check, and what held up.</p>
-    </div></div>
-    <div class="scards" data-starters></div>
+  <section class="sec band1" id="landStart">
+    <div class="sec-in reveal">
+      <div class="sec-head"><div>
+        <h2>Four trails already walked</h2>
+        <p class="sec-sub">Pick one to see the moves, the numbers we could check, and what held up.</p>
+      </div></div>
+      <div class="scards stag" data-starters></div>
+    </div>
   </section>
 
-  <section class="sec reveal">
-    <div class="sec-head"><div>
-      <h2>Every number carries its evidence</h2>
-      <p class="sec-sub">Seven labels, one job each. Open one to see what it means.</p>
-    </div></div>
-    <div class="exp" id="evidList"></div>
+  <section class="sec">
+    <div class="sec-in reveal">
+      <div class="sec-head"><div>
+        <h2>What you get back</h2>
+        <p class="sec-sub">One answer, in the shape you can act on: the moves, the numbers with their evidence, and three things to try.</p>
+      </div></div>
+      <div class="mock">
+        <div class="msg user"><div class="bubble">How did Postiz get to $491K a month?</div></div>
+        <div class="msg bot"><div class="body">
+          <p>Postiz grew as an open-source social scheduler: the repo did the marketing, and the paid cloud plan did the earning.</p>
+          <p class="evline"><span>MRR</span> <b class="num" data-count="$491,324">$491,324</b> <span class="pill e-verified"><i></i>Verified</span><span class="sep">·</span><span>Stars</span> <b class="num" data-count="23,400">23,400</b> <span class="pill e-live"><i></i>Live</span></p>
+          <ul>
+            <li>Shipped in public on GitHub, so every release was a post.</li>
+            <li>Self-host free, cloud paid: the free tier was the top of the funnel.</li>
+            <li>Launched on the directories that still send traffic a year later.</li>
+          </ul>
+          <p><span class="pill e-couldnt"><i></i>Couldn't verify</span> The churn figure. Nothing public says it, so it stays unproven.</p>
+          <p>Worth trying this week.</p>
+          <ul class="todo">
+            <li><label><input type="checkbox" checked><span>Put your roadmap somewhere public this week.</span></label></li>
+            <li><label><input type="checkbox"><span>Give the free tier one job it does better than anyone.</span></label></li>
+            <li><label><input type="checkbox"><span>List on three directories your buyers actually read.</span></label></li>
+          </ul>
+          <div class="foot"><span class="srcs-mock">Sources (6)</span></div>
+        </div></div>
+      </div>
+    </div>
   </section>
 
-  <section class="sec reveal">
-    <div class="sec-head"><div><h2>How it works</h2></div></div>
-    <ol class="steps3">
-      <li><span class="s3-n">1</span><b>You ask</b><span>Type or say a company name, or a question about one.</span></li>
-      <li><span class="s3-n">2</span><b>It searches</b><span>The web and X, then it reads the pages it found.</span></li>
-      <li><span class="s3-n">3</span><b>You get the trail</b><span>What they did, what checks out, and three things to try this week.</span></li>
-    </ol>
+  <section class="sec band1">
+    <div class="sec-in reveal">
+      <div class="sec-head"><div>
+        <h2>Every number carries its evidence</h2>
+        <p class="sec-sub">Seven labels, one job each. Open one to see what it means.</p>
+      </div></div>
+      <div class="exp stag" id="evidList"></div>
+    </div>
   </section>
 
-  <section class="sec reveal">
-    <div class="sec-head"><div><h2>Questions</h2></div></div>
-    <div class="faq" id="faq"></div>
+  <section class="sec">
+    <div class="sec-in reveal">
+      <div class="sec-head"><div><h2>How it works</h2></div></div>
+      <ol class="steps3 stag">
+        <li><span class="s3-n">1</span><b>You ask</b><span>Type or say a company name, or a question about one.</span></li>
+        <li><span class="s3-n">2</span><b>It searches</b><span>The web and X, then it reads the pages it found.</span></li>
+        <li><span class="s3-n">3</span><b>You get the trail</b><span>What they did, what checks out, and three things to try this week.</span></li>
+      </ol>
+    </div>
   </section>
 
-  <section class="lend reveal">
-    <h2>Pick a company and start.</h2>
-    <button type="button" class="btn btn-primary" data-go="app">Open the dashboard</button>
+  <section class="sec band2">
+    <div class="sec-in reveal">
+      <div class="sec-head"><div>
+        <h2>Grounded in LaunchVault</h2>
+        <p class="sec-sub">Where a story has already been written and checked by hand, the answer links it.</p>
+      </div></div>
+      <div class="lvstrip stag">
+        <a class="lvcard" href="https://www.launchvault.ca/" target="_blank" rel="noopener"><span class="lv-mark">LV</span><b>Checked by hand</b><span>Stories are written from sources, then checked, before they are published.</span><em>launchvault.ca</em></a>
+        <a class="lvcard" href="https://www.launchvault.ca/" target="_blank" rel="noopener"><span class="lv-mark">LV</span><b>The same evidence labels</b><span>A number is verified, claimed or unproven in both places, and it says which.</span><em>launchvault.ca</em></a>
+        <a class="lvcard" href="https://www.launchvault.ca/" target="_blank" rel="noopener"><span class="lv-mark">LV</span><b>Live research on top</b><span>FounderTrail reads the web now, so you get the part no story covers yet.</span><em>launchvault.ca</em></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-in reveal">
+      <div class="sec-head"><div><h2>Questions</h2></div></div>
+      <div class="faq stag" id="faq"></div>
+    </div>
+  </section>
+
+  <section class="lend band1">
+    <div class="lend-in reveal">
+      <h2>Pick a company and start.</h2>
+      <p>No account, no setup. Type it or say it, and the chat stays in this browser.</p>
+      <button type="button" class="btn btn-primary" data-go="app">Open the dashboard</button>
+    </div>
   </section>
 </main>
 <aside class="side" id="side" aria-label="Chats">
@@ -70,9 +126,7 @@
   <button type="button" class="new" id="newChat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>New chat</button>
   <nav class="history" id="history"></nav>
   <div class="side-bottom">
-    <button type="button" class="srow" id="playbookBtn"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.2 6h5.6M5.2 8.6h5.6M5.2 11.2h3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Playbook</button>
-    <button type="button" class="srow" id="settingsBtn" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M12.5 3.5l-1.3 1.3M4.8 11.2l-1.3 1.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Settings</button>
-    <p class="side-foot">Researched live on the web</p>
+    <button type="button" class="srow" id="settingsBtn" data-settings aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M12.5 3.5l-1.3 1.3M4.8 11.2l-1.3 1.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Settings</button>
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -81,7 +135,7 @@
   <header class="bar">
     <button type="button" class="icon" id="menu" aria-label="Open chats" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     <span class="bar-title">FounderTrail</span>
-    <button type="button" class="icon" id="newChat2" aria-label="New chat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <span class="bar-act"><button type="button" class="icon" data-settings aria-label="Settings" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M12.5 3.5l-1.3 1.3M4.8 11.2l-1.3 1.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button><button type="button" class="icon" id="newChat2" aria-label="New chat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></span>
   </header>
 
   <main class="home" id="home">
