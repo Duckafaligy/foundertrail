@@ -666,9 +666,9 @@ button.vid:hover{border-color:rgba(255,77,31,.65);transform:translateY(-3px);box
   .steps3 li + li::before{transform:none!important}
 }
 
-/* the dot field sits in the background layer, under the light pools */
-#ftdots{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.72}
-#ftbg::after{z-index:1}
+/* bg.js paints the dot band on its own fixed canvas at z-index -1; the html element must
+   stay transparent or that canvas is hidden, so the dark ground lives on body alone. */
+html{background:none}
 /* top-bar and landing-nav action clusters */
 .lnav-act,.bar-act{display:flex;align-items:center;gap:6px}
 .lnav-act .icon.sm{width:34px;height:34px}

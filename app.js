@@ -366,7 +366,7 @@
     try { sessionStorage.setItem("ft-cur", cur ? cur.id : ""); } catch { /* ignore */ }
     renderChat();
     setView(cur ? "chat" : "home");
-    if (push) history.pushState({ id: cur ? cur.id : "" }, "", cur ? "#c=" + cur.id : "#app");
+    if (push) history.pushState({ id: cur ? cur.id : "" }, "", cur ? "#c=" + cur.id : location.pathname + location.search.replace(/[?&]about\b/, ""));
   }
   function newChat() { if (!busy) openChat(null, true); }
   function goLand(push) {
@@ -374,13 +374,13 @@
     try { sessionStorage.setItem("ft-cur", ""); } catch { /* ignore */ }
     renderChat();
     setView("land");
-    if (push) history.pushState({ id: "" }, "", location.pathname + location.search);
+    if (push) history.pushState({ id: "" }, "", "#about");
   }
   function route(push) {
     const h = location.hash;
     if (/^#c=/.test(h)) return openChat(h.slice(3), push);
-    if (h === "#app") return openChat(null, push);
-    goLand(push);
+    if (h === "#about") return goLand(push);
+    openChat(null, push);               // "/" and the old "#app" both open the dashboard
   }
   addEventListener("popstate", () => route(false));
 
@@ -553,6 +553,7 @@
   const skinList = () => { try { const l = SK() && SK().list(); return Array.isArray(l) && l.length ? l : SKINS; } catch { return SKINS; } };
   const skinId = () => { try { return (SK() && SK().get()) || "vault"; } catch { return "vault"; } };
 
+  let flavour = "";
   function flavourHtml() {
     const D = window.FTDot;
     if (skinId() !== "timbit" || !D || typeof D.flavours !== "function") return "";
@@ -562,7 +563,7 @@
     return `<div class="flav"><p class="flav-h">Donut flavour</p><div class="flav-row">${list.map(f => {
       const id = typeof f === "string" ? f : (f && (f.id || f.name)) || "";
       const name = typeof f === "string" ? f : (f && (f.name || f.id)) || "";
-      return `<button type="button" class="fchip" data-flav="${esc(id)}">${esc(name)}</button>`;
+      return `<button type="button" class="fchip${id && id === flavour ? " on" : ""}" data-flav="${esc(id)}">${esc(name)}</button>`;
     }).join("")}</div></div>`;
   }
   function themeBody(body) {
@@ -614,21 +615,22 @@
       ex.setAttribute("aria-expanded", open ? "false" : "true");
       return;
     }
+    const del = t.closest("[data-del]");   // inside the open row: test it first
+    if (del) {
+      chats = chats.filter(c => c.id !== del.dataset.del);
+      save();
+      if (cur && cur.id === del.dataset.del) { cur = null; renderChat(); } else renderHistory();
+      return;
+    }
     const ask2 = t.closest("[data-ask]");
     if (ask2) return send(ask2.dataset.ask);
     const skin = t.closest("[data-skin]");
     if (skin) { try { SK() && SK().set(skin.dataset.skin); } catch (err) { console.warn("skin", err); } refreshTheme(); return; }
     const flav = t.closest("[data-flav]");
     if (flav) {
-      try { window.FTDot && FTDot.setFlavour && FTDot.setFlavour(flav.dataset.flav); } catch (err) { console.warn("dot", err); }
+      flavour = flav.dataset.flav;
+      try { window.FTDot && FTDot.setFlavour && FTDot.setFlavour(flavour); } catch (err) { console.warn("dot", err); }
       [...flav.parentElement.children].forEach(b => b.classList.toggle("on", b === flav));
-      return;
-    }
-    const del = t.closest("[data-del]");
-    if (del) {
-      chats = chats.filter(c => c.id !== del.dataset.del);
-      save();
-      if (cur && cur.id === del.dataset.del) { cur = null; renderChat(); } else renderHistory();
       return;
     }
     const open = t.closest("[data-open]");
@@ -666,7 +668,8 @@
   });
   $("#newChat").addEventListener("click", newChat);
   $("#newChat2").addEventListener("click", newChat);
-  $(".brand").addEventListener("click", e => { e.preventDefault(); goLand(true); });
+  $(".brand").addEventListener("click", e => { e.preventDefault(); openChat(null, true); });
+  $("#aboutBtn").addEventListener("click", () => goLand(true));
   $(".lmark").addEventListener("click", e => { e.preventDefault(); $("#land").scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" }); });
   $("#menu").addEventListener("click", openDrawer);
   $("#scrim").addEventListener("click", closeDrawer);
@@ -695,57 +698,14 @@
     catch (err) { console.warn("voice", err); }
   }
 
-  /* ---------- living background: dot field + light pools, one rAF loop ---------- */
-  // ponytail: a capped particle field; raise DOTS if a denser sky is wanted
+  /* ---------- light pools behind bg.js's dot band: one rAF loop, custom properties only ---------- */
   (() => {
-    const bg = $("#ftbg"), cv = $("#ftdots");
-    const ctx = cv && cv.getContext ? cv.getContext("2d") : null;
-    const still = reduced();
-    const DOTS = innerWidth < 700 ? 70 : 170;
-    let w = 0, h = 0, dpr = 1, dots = [];
-    function size() {
-      dpr = Math.min(2, devicePixelRatio || 1);
-      w = innerWidth; h = innerHeight;
-      if (!ctx) return;
-      cv.width = Math.round(w * dpr);
-      cv.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    const seed = () => {
-      dots = Array.from({ length: DOTS }, () => ({
-        x: Math.random(), y: Math.random(),
-        r: 0.5 + Math.random() * 1.3,
-        a: 0.18 + Math.random() * 0.55,
-        s: 0.1 + Math.random() * 0.5,          // depth: parallax and drift speed
-      }));
-    };
-    size(); seed();
-    addEventListener("resize", () => { size(); draw(0, 0, 0); }, { passive: true });
-
-    // the field is denser and brighter at the top of the page, and fades downward
-    function draw(px, py, sy) {
-      if (!ctx) return;
-      ctx.clearRect(0, 0, w, h);
-      for (const d of dots) {
-        const x = ((d.x * w + px * d.s * 40 + w) % w);
-        const y = ((d.y * h + py * d.s * 28 - sy * d.s * 0.25) % h + h) % h;
-        const fade = 1 - Math.min(1, (y / h) * 0.72) - Math.min(0.5, sy / 2600);
-        if (fade <= 0.02) continue;
-        ctx.globalAlpha = d.a * fade;
-        ctx.fillStyle = d.s > 0.45 ? "#F4F2EE" : "#C9C6E6";
-        ctx.beginPath();
-        ctx.arc(x, y, d.r, 0, 6.283);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }
-    if (!bg || still) return draw(0, 0, 0);
-
-    let tx = 0, ty = 0, ax = 0, ay = 0, bx = 0, by = 0, sy = 0, ss = 0, el = 0, last = 0;
+    const bg = $("#ftbg");
+    if (!bg || reduced()) return;
+    let tx = 0, ty = 0, ax = 0, ay = 0, bx = 0, by = 0, sy = 0, ss = 0, el = 0, last = 0, raf = 0;
     addEventListener("pointermove", e => { tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
     document.addEventListener("scroll", e => { const t = e.target; sy = (t && t.scrollTop) || 0; }, { passive: true, capture: true });
     const set = (k, v) => bg.style.setProperty(k, v);
-    let raf = 0;
     const frame = now => {
       const dt = last ? Math.min(50, now - last) : 16; last = now; el += dt / 1000;
       ax += (tx - ax) * .05; ay += (ty - ay) * .05;
@@ -760,7 +720,6 @@
       set("--cx", (ax * -48 + d2x * .5).toFixed(1) + "px");
       set("--cy", (ay * -34 + d1y * .4 - ss * .16).toFixed(1) + "px");
       set("--gl", (.92 + Math.sin(el * .3) * .08).toFixed(3));
-      draw(ax + Math.sin(el * .05) * .4, ay + Math.cos(el * .04) * .4, ss);
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -772,13 +731,17 @@
 
   syncDot();
   // ?q=Name still works as a deep link: straight into a chat, no landing page
-  const deep = new URLSearchParams(location.search).get("q");
+  const qs = new URLSearchParams(location.search);
+  if (qs.has("about")) { history.replaceState(null, "", location.pathname + "#about"); goLand(false); }
+  else {
+  const deep = qs.get("q");
   if (deep) { history.replaceState(null, "", location.pathname); openChat(null, false); setView("chat"); send(deep); }
   else if (location.hash) route(false);
   else {
     let last = null;
     try { last = sessionStorage.getItem("ft-cur"); } catch { /* ignore */ }
     const has = last && chats.some(c => c.id === last);
-    if (has) { openChat(last, false); history.replaceState(null, "", "#c=" + last); } else goLand(false);
+    if (has) { openChat(last, false); history.replaceState(null, "", "#c=" + last); } else openChat(null, false);
+  }
   }
 })();
