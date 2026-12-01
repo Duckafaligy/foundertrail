@@ -689,3 +689,12 @@ html{background:none}
 .msg.bot:not(:last-child) .fups{display:none}
 .fups .chip{font-size:13px}
 .msg.bot{flex-direction:column;align-items:stretch;gap:12px}
+
+/* fix: link preview = compact row (image left, fixed size), never a giant poster */
+.lcards{grid-template-columns:1fr}
+.lcard{flex-direction:row;align-items:stretch}
+.lcard .lc-img{flex:none;width:168px;aspect-ratio:16/10;height:auto;max-height:110px;background:var(--card2) center/cover no-repeat}
+.lcard .lc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.lcard .lc-txt{padding:12px 14px;min-width:0}
+.lcard .lc-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:560px){.lcard .lc-img{width:104px}}

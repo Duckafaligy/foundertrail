@@ -118,6 +118,7 @@
 .ftv-form button:active{transform:scale(.97)}
 .ftv-form button:disabled,.ftv-form input:disabled{opacity:.5;cursor:default;transform:none}
 .ftv[data-mode=text] .ftv-form{display:flex}
+.ftv[data-layout=dock][data-mode=text] .ftv-shell{display:none}
 
 .ftv-sugs{grid-area:sugs;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:560px}
 .ftv-sugs:empty{display:none}
