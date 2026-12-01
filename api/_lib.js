@@ -53,8 +53,8 @@ async function askClaude(msgs) {
       system,
       messages,
       tools: [
-        { type: 'web_search_20260209', name: 'web_search', max_uses: 5 },
-        { type: 'web_fetch_20260209', name: 'web_fetch', max_uses: 3 },
+        { type: 'web_search_20260209', name: 'web_search', max_uses: Number(process.env.SEARCH_USES) || 3 },
+        { type: 'web_fetch_20260209', name: 'web_fetch', max_uses: Number(process.env.FETCH_USES) || 1 },
       ],
     }).finalMessage();
     for (const b of msg.content) {
