@@ -1,4 +1,4 @@
-import { grok, hasKey, isLive, llmsTxt, parseStories, findKnown } from './_lib.js';
+import { grok, hasKey, isLive, provable, llmsTxt, parseStories, findKnown } from './_lib.js';
 import { PROMPT, groundLine } from './breakdown.js';
 
 // POST {messages:[{role,content}]} -> {reply, breakdown?}. Grok with live web + X search; follow-ups keep context.
@@ -25,17 +25,16 @@ export default async function handler(req, res) {
     const known = findKnown(stories, clean.at(-1).content) || findKnown(stories, clean.map((m) => m.content).join(' '));
     const list = '\n\nLaunchVault stories (slug: headline):\n' + stories.map((x) => `${x.slug}: ${x.headline}`).join('\n');
     const system = SYSTEM + PROMPT('(the company in the latest message)') + groundLine(known) + list;
-    const out = await grok([{ role: 'system', content: system }, ...clean]);
+    const { out, seen } = await grok([{ role: 'system', content: system }, ...clean]);
     // Lessons are built from llms.txt, so their URLs are always real: the matched story first, then Grok's related picks.
     const slugs = [...new Set([known?.slug, ...(Array.isArray(out.lesson_slugs) ? out.lesson_slugs : [])].filter(Boolean))];
     const lessons = slugs.map((sl) => stories.find((x) => x.slug === sl)).filter(Boolean).slice(0, 3)
       .map((x) => ({ title: x.headline, url: x.blogUrl, summary: `${x.summary} ${x.metric_label}: ${x.mrr_display} (${x.verdict_label}, ${x.date}).` }));
-    // ponytail: links are trusted from Grok's search; the frontend's /api/unfurl call is the liveness check (hide cards that fail).
-    const links = (isLive() && Array.isArray(out.links) ? out.links : []).filter((l) => /^https?:\/\/[^\s]+$/.test(l?.url || '') && ['video', 'social', 'article', 'site'].includes(l.kind))
+    // Links: only URLs the model actually saw in search (Claude), so none are invented.
+    const links = (Array.isArray(out.links) ? out.links : []).filter((l) => /^https?:\/\/[^\s]+$/.test(l?.url || '') && ['video', 'social', 'article', 'site'].includes(l.kind) && provable(l.url, seen) && !/launchvault\.ca/.test(l.url))
       .slice(0, 6).map(({ url, kind, title, note }) => ({ url, kind, title: String(title || ''), note: String(note || '') }));
     const breakdown = out.breakdown || undefined;
-    if (breakdown && !isLive() && Array.isArray(breakdown.sources)) // offline: only keep sources we know are real
-      breakdown.sources = breakdown.sources.filter((x) => /^https:\/\/www\.launchvault\.ca\//.test(x?.url || ''));
+    if (breakdown && Array.isArray(breakdown.sources)) breakdown.sources = breakdown.sources.filter((x) => provable(x?.url, seen));
     return res.status(200).json({ reply: String(out.reply || ''), breakdown, lessons, links, live: isLive() });
   } catch (e) {
     return res.status(502).json({ error: 'Chat failed: ' + e.message });

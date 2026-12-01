@@ -1,3 +1,4 @@
+import Anthropic from '@anthropic-ai/sdk';
 // Shared: LaunchVault's verified stories (llms.txt) + one Grok call.
 let cache = { at: 0, text: '' };
 export async function llmsTxt() {
@@ -21,22 +22,66 @@ export function parseStories(text) {
   });
 }
 
-// Which AI is behind the key. An NVIDIA key (nvapi-...) has no live web/X search, so answers are marked offline.
-const key = () => process.env.XAI_API_KEY || process.env.NVIDIA_API_KEY || '';
-export const isLive = () => key().startsWith('xai-');
-export const hasKey = () => !!key();
+// Provider priority: ANTHROPIC_API_KEY -> Claude (live web search); xai- key -> Grok (live web + X); any other key -> NVIDIA NIM (offline).
+const xkey = () => process.env.XAI_API_KEY || process.env.NVIDIA_API_KEY || '';
+export const provider = () => process.env.ANTHROPIC_API_KEY ? 'anthropic' : xkey().startsWith('xai-') ? 'xai' : xkey() ? 'nvidia' : null;
+export const isLive = () => provider() === 'anthropic' || provider() === 'xai';
+export const hasKey = () => !!provider();
+export const modelName = () => ({ anthropic: 'claude-opus-5-5', xai: process.env.XAI_MODEL || 'grok-4.7', nvidia: process.env.NIM_MODEL || 'moonshotai/kimi-k3.1-pro' })[provider()] || null;
 
 const OFFLINE = `IMPORTANT: live web and X search are OFF for this answer. Use only the LaunchVault data given here and your own training knowledge. Mark every number that does not come from LaunchVault as "Estimate" or "Couldn't verify" and say it is from memory, not checked live. Do not output any URL except launchvault.ca URLs given here; leave links empty. If you write a "reply", it must say in one short sentence that this answer uses LaunchVault data and model knowledge, not live search.`;
 
-export async function grok(input) { // input: prompt string or [{role, content}]
+const parseJson = (text) => JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+let claude;
+
+// Claude: web search + fetch, server-side fallback on refusal, pause_turn resume. Returns the JSON and every URL Claude actually saw.
+async function askClaude(msgs) {
+  claude ??= new Anthropic();
+  const system = msgs.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n');
+  const messages = msgs.filter((m) => m.role !== 'system');
+  const seen = new Map();
+  let msg;
+  for (let turn = 0; turn < 4; turn++) {
+    msg = await claude.beta.messages.stream({
+      model: 'claude-opus-5-5',
+      max_tokens: 16000,
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      output_config: { effort: 'low' },
+      system,
+      messages,
+      tools: [
+        { type: 'web_search_20260209', name: 'web_search', max_uses: 5 },
+        { type: 'web_fetch_20260209', name: 'web_fetch', max_uses: 3 },
+      ],
+    }).finalMessage();
+    for (const b of msg.content) {
+      if (b.type === 'web_search_tool_result' && Array.isArray(b.content))
+        for (const r of b.content) if (r.url) seen.set(r.url, r.title || '');
+      if (b.type === 'text') for (const c of b.citations || []) if (c.url) seen.set(c.url, c.title || '');
+    }
+    if (msg.stop_reason !== 'pause_turn') break;
+    messages.push({ role: 'assistant', content: msg.content }); // resume the server-side search loop
+  }
+  if (msg.stop_reason === 'refusal') throw new Error('Claude declined this question.');
+  // The JSON answer is the text after the last search/fetch step (earlier text is narration between searches).
+  const lastTool = msg.content.findLastIndex((b) => b.type.endsWith('tool_result') || b.type === 'server_tool_use');
+  const after = msg.content.slice(lastTool + 1).filter((b) => b.type === 'text').map((b) => b.text).join('');
+  const text = after.includes('{') ? after : msg.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+  return { out: parseJson(text), seen };
+}
+
+// input: prompt string or [{role, content}] (a 'system' entry is allowed). Returns { out, seen: Map<url,title> }.
+export async function grok(input) {
   if (!hasKey()) throw new Error('No AI key is set.');
   let msgs = typeof input === 'string' ? [{ role: 'user', content: input }] : input;
+  if (provider() === 'anthropic') return askClaude(msgs);
   let r, text;
-  if (isLive()) {
+  if (provider() === 'xai') {
     r = await fetch('https://api.x.ai/v1/responses', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key()}` },
-      body: JSON.stringify({ model: process.env.XAI_MODEL || 'grok-4.7', input: msgs, tools: [{ type: 'web_search' }, { type: 'x_search' }] }),
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${xkey()}` },
+      body: JSON.stringify({ model: modelName(), input: msgs, tools: [{ type: 'web_search' }, { type: 'x_search' }] }),
     });
     const data = await r.json();
     if (!r.ok) throw new Error(data?.error?.message || data?.error || `Grok error ${r.status}`);
@@ -46,15 +91,18 @@ export async function grok(input) { // input: prompt string or [{role, content}]
     msgs = [{ role: 'system', content: OFFLINE }, ...msgs];
     r = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key()}` },
-      body: JSON.stringify({ model: process.env.NIM_MODEL || 'moonshotai/kimi-k3.1-pro', messages: msgs, max_tokens: 4096, temperature: 0.3 }),
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${xkey()}` },
+      body: JSON.stringify({ model: modelName(), messages: msgs, max_tokens: 4096, temperature: 0.3 }),
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(data?.detail || data?.error?.message || data?.error || `NVIDIA error ${r.status}`);
     text = (data.choices?.[0]?.message?.content || '').replace(/^[\s\S]*<\/think>/, '');
   }
-  return JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+  return { out: parseJson(text), seen: null }; // ponytail: Grok/NIM URLs aren't provable; only Claude returns a seen-URL set
 }
+
+// Keep only URLs the model actually saw (Claude) or launchvault.ca (always real). seen=null on Grok keeps everything.
+export const provable = (url, seen) => /^https:\/\/www\.launchvault\.ca\//.test(url || '') || (seen ? seen.has(url) || seen.has(String(url).replace(/\/$/, '')) || seen.has(url + '/') : isLive());
 
 // Story LaunchVault already checked that the text mentions, if any.
 export function findKnown(stories, text) {

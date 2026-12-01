@@ -1,4 +1,4 @@
-import { grok, hasKey, isLive, llmsTxt, parseStories, findKnown } from './_lib.js';
+import { grok, hasKey, isLive, provable, llmsTxt, parseStories, findKnown } from './_lib.js';
 // POST {company} -> LaunchVault-style breakdown, researched live by Grok (web + X search).
 export const PROMPT = (company) => `The user asked about: "${company}". Work out which startup or company they mean, then research it using web search and X search. Focus on founder posts on X with real numbers (MRR, users, revenue), TrustMRR / Stripe-verified pages, launches, pricing changes and pivots.
 
@@ -23,7 +23,9 @@ export default async function handler(req, res) {
     // Ground in LaunchVault's own verified numbers when we already covered this company.
     const known = findKnown(parseStories(await llmsTxt().catch(() => '')), company);
     const ground = groundLine(known);
-    return res.status(200).json({ ...(await grok(PROMPT(company) + ground)), live: isLive() });
+    const { out, seen } = await grok(PROMPT(company) + ground);
+    if (Array.isArray(out.sources)) out.sources = out.sources.filter((x) => provable(x?.url, seen));
+    return res.status(200).json({ ...out, live: isLive() });
   } catch (e) {
     return res.status(502).json({ error: 'Research failed: ' + e.message });
   }
