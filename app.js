@@ -196,15 +196,25 @@
     const statLine = m.reply && bd && bd.stats && bd.stats.length
       ? `<p class="evline">${bd.stats.slice(0, 3).map(s => `${esc(s.value)} ${pill(evOf(s))}`).join(" ")}</p>` : "";
     return `<div class="msg bot" data-i="${i}"><div class="body">
-      ${m.reply ? md(m.reply) + statLine : bdHtml(bd, m)}
-      ${mediaHtml(m)}
+      ${m.reply ? withMedia(md(m.reply), mediaHtml(m)) + statLine : bdHtml(bd, m) + mediaHtml(m)}
       ${m.live === false ? '<p class="note">Live search off: this answer is from what the model already knows.</p>' : ""}
       ${m.sample ? '<p class="note">Offline sample: live research is unavailable right now, so this comes from a saved breakdown.</p>' : ""}
       <div class="foot">
         ${srcs.length ? `<details class="srcs"><summary>Sources (${srcs.length})</summary><ul>${srcs.map(([s, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title || host(u))}</a> <span>${esc(host(u))}</span></li>`).join("")}</ul></details>` : ""}
         ${V().readBack ? `<span class="read" data-read="${i}"></span>` : ""}
-      </div></div></div>`;
+      </div>
+      ${fups(m)}</div></div>`;
   }
+  // the media block goes in front of the closing paragraph: the question back to the user stays last
+  function withMedia(html, media) {
+    if (!media) return html;
+    const i = html.lastIndexOf("<p>");
+    return i > 0 && html.endsWith("</p>") ? html.slice(0, i) + media + html.slice(i) : html + media;
+  }
+  const fups = m => {
+    const list = (Array.isArray(m.followups) ? m.followups : []).filter(x => typeof x === "string" && x.trim()).slice(0, 3);
+    return list.length ? `<div class="fups">${list.map(x => `<button type="button" class="chip">${esc(x.trim().slice(0, 120))}</button>`).join("")}</div>` : "";
+  };
   const starterChips = () => [...document.querySelectorAll("#starters .chip")].map(b => `<button type="button" class="chip">${esc(b.textContent)}</button>`).join("");
 
   function renderChat() {
@@ -294,8 +304,8 @@
       if (!res || res.r.status === 404) res = await post("/api/breakdown", { company: text.slice(0, 80) }, ctl.signal);
       const { r, d } = res;
       if (r.ok && d && !d.error) {
-        if (d.reply) return { reply: String(d.reply), bd: d.breakdown || null, links: d.links, lessons: d.lessons, live: d.live };
-        if (d.breakdown || d.one_liner) return { bd: d.breakdown || d, live: d.live };
+        if (d.reply) return { reply: String(d.reply), bd: d.breakdown || null, links: d.links, lessons: d.lessons, followups: d.followups, live: d.live };
+        if (d.breakdown || d.one_liner) return { bd: d.breakdown || d, followups: d.followups, live: d.live };
       }
       throw new Error((d && d.error) || `The research service answered ${r.status}.`);
     } catch (e) {

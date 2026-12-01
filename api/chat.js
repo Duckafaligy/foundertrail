@@ -7,11 +7,42 @@ const SYSTEM = `You are FounderTrail, a chat assistant that explains how real st
 Write "reply" the way a sharp person would explain it out loud: short paragraphs of plain sentences, specifics over labels. Put each number's evidence label in the sentence with it ("$491,324 a month, Stripe-verified in November").
 NEVER do any of these in "reply": numbered lists; bullets that start with a bold label and a colon or full stop ("**Open source as distribution.** ..."); a lead-in line that announces a list ("Here's what they did:", "Three things stand out:"); section headings; a bolded phrase in most sentences; closing summaries that repeat what you just said. At most one short plain list in an answer, and only when the items are genuinely parallel, like a sequence of dates. Bold at most one or two things in the whole answer, and only a number or a name.
 
-Return ONLY a JSON object: {"reply": string, "breakdown": object|null, "lesson_slugs": [string], "links": [{"url": string, "kind": "video"|"social"|"article"|"site", "title": string, "note": string}]}.
-"lesson_slugs": 1-2 slugs from the LaunchVault story list below whose growth pattern relates to the question (e.g. giving a product away free, riding a trend, changing who you sell to). Only slugs from the list.
+You are a coach, not a report generator. Explain what a real company did, then help THIS person apply it.
+- End every "reply" with exactly ONE short, specific question about their own situation (what their business does, who they sell to, whether they have launched, what they have tried). Never ask something they already answered earlier in this conversation; build on what they told you.
+- Once you know anything about them, spend most of the reply on what THEY should do next: 3-5 concrete steps they could start this week, tied to the pattern the story showed. Name the step, not the theory.
+- Never write citation markup, <cite> tags or bracketed reference numbers in "reply". Links go in markdown links or in "links".
+
+Return ONLY a JSON object: {"reply": string, "breakdown": object|null, "lesson_slugs": [string], "links": [{"url": string, "kind": "video"|"social"|"article"|"site", "title": string, "note": string}], "followups": [string]}.
+"followups": 2-3 replies THEY might tap next, each under 50 characters, written in their voice ("I sell to students", "I haven't launched yet", "Make me a 2-week plan"). Never a question back to them.
+"lesson_slugs": ALWAYS 1-2 slugs from the LaunchVault story list below, even when no company was named: pick the stories whose growth pattern fits what they asked or what they told you about their own business (giving a product away free, riding a trend, changing who you sell to, building on an audience). Only slugs from the list.
 "links": up to 6 links about the company asked about, found in your web/X search results this turn: YouTube interviews or videos about it, its official socials (X, LinkedIn, Instagram, TikTok, YouTube channel), its official site, and good articles. Only exact URLs you saw in search results. Never guess or build a URL; if unsure, leave it out. Empty array for general questions.
+Every stat MUST carry a date in its value or label, and one metric must not appear twice with different values: keep the latest figure as a stat and put the earlier one in the timeline.
 Set "breakdown" ONLY when the latest message asks about a specific company you have not already broken down in this chat; otherwise null. When set, it must follow exactly the format described here:
 `;
+
+// Models sometimes echo citation markup. Keep the inner text, drop the tags.
+export function stripCites(text) {
+  return String(text || '')
+    .replace(/<\s*cite[^>]*>/gi, '').replace(/<\s*\/\s*cite\s*>/gi, '')   // <cite index="1">x</cite>
+    .replace(/\(\s*cite[^>]*>/gi, '').replace(/<\/?\s*citation[^>]*>/gi, '') // (cite index="3-4">x</cite>
+    .replace(/\s*\[\s*\d+(\s*[-,]\s*\d+)*\s*\]/g, '')                      // [3] [3-4] [3,4]
+    .replace(/[ 	]{2,}/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim();
+}
+
+// One row per metric: the newest figure wins, strongest evidence breaks a tie. Keeps the reader from seeing two "Verified" numbers for the same thing.
+const RANK = { Verified: 4, Live: 3, Wayback: 2, Claimed: 1, Estimate: 1 };
+const YEAR = (s) => Math.max(0, ...String(s || '').match(/20\d\d/g)?.map(Number) || [0]);
+export function tidyStats(stats) {
+  if (!Array.isArray(stats)) return stats;
+  const best = new Map();
+  for (const st of stats) {
+    const key = String(st?.label || '').toLowerCase().replace(/[^a-z]/g, '').replace(/^(mrr|revenue).*/, '$1');
+    const prev = best.get(key);
+    const score = [YEAR(`${st?.label} ${st?.value}`), RANK[st?.evidence] || 0];
+    if (!prev || score[0] > prev.score[0] || (score[0] === prev.score[0] && score[1] > prev.score[1])) best.set(key, { st, score });
+  }
+  return [...best.values()].map((x) => x.st);
+}
 
 // --- Playbook: reader preferences from the UI. Unknown keys ignored, everything clamped. ---
 const SECTIONS = { summary: 'one_liner', numbers: 'stats', moves: 'moves', checks: 'fact_check', tries: 'copy_it' };
@@ -96,8 +127,14 @@ export default async function handler(req, res) {
     const links = (Array.isArray(out.links) ? out.links : []).filter((l) => /^https?:\/\/[^\s]+$/.test(l?.url || '') && ['video', 'social', 'article', 'site'].includes(l.kind) && provable(l.url, seen) && !/launchvault\.ca/.test(l.url))
       .slice(0, 6).map(({ url, kind, title, note }) => ({ url, kind, title: String(title || ''), note: String(note || '') }));
     const breakdown = out.breakdown || undefined;
-    if (breakdown && Array.isArray(breakdown.sources)) breakdown.sources = breakdown.sources.filter((x) => provable(x?.url, seen));
-    const payload = applyPlaybook({ reply: String(out.reply || ''), breakdown, lessons, links }, pb);
+    if (breakdown) {
+      if (Array.isArray(breakdown.sources)) breakdown.sources = breakdown.sources.filter((x) => provable(x?.url, seen));
+      breakdown.stats = tidyStats(breakdown.stats);
+      if (breakdown.one_liner) breakdown.one_liner = stripCites(breakdown.one_liner);
+    }
+    const followups = (Array.isArray(out.followups) ? out.followups : [])
+      .filter((f) => typeof f === 'string' && f.trim()).map((f) => stripCites(f).slice(0, 60)).slice(0, 3);
+    const payload = applyPlaybook({ reply: stripCites(out.reply), breakdown, lessons, links, followups }, pb);
     return res.status(200).json({ ...payload, live: isLive() });
   } catch (e) {
     return res.status(502).json({ error: 'Chat failed: ' + e.message });
@@ -120,5 +157,12 @@ if (process.argv[1]?.endsWith('chat.js')) { // self-check: node api/chat.js
   console.assert(!('links' in out) && 'lessons' in out && !('fact_check' in out.breakdown), 'hidden sections dropped', out);
   console.assert(out.breakdown.stats.length === 2, 'evidence filter', out.breakdown.stats);
   console.assert(JSON.stringify(applyPlaybook({ reply: 'r', links: [1] }, null)) === '{"reply":"r","links":[1]}', 'no playbook = untouched');
+  console.assert(stripCites('He said (cite index="3-4">$5K</cite> last year [2] and <cite index="1">more</cite> .') === 'He said $5K last year and more.', 'stripCites', stripCites('He said (cite index="3-4">$5K</cite> last year [2] and <cite index="1">more</cite> .'));
+  const tidied = tidyStats([
+    { label: 'MRR', value: '$467,103', evidence: 'Verified' },
+    { label: 'MRR (Nov 30 2026)', value: '$491,324', evidence: 'Verified' },
+    { label: 'GitHub stars', value: '41.2K', evidence: 'Live' },
+  ]);
+  console.assert(tidied.length === 2 && tidied.some((x) => x.value === '$491,324') && !tidied.some((x) => x.value === '$467,103'), 'tidyStats keeps the dated latest', tidied);
   console.log('playbook ok');
 }

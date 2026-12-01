@@ -683,3 +683,9 @@ button.vid:hover{border-color:rgba(255,77,31,.65);transform:translateY(-3px);box
 .adv .ftpb{padding:0}
 /* never leave an empty media panel when every preview failed to unfurl */
 .media:not(:has(.vid,.soc,.lv,.lcard.ok)){display:none}
+
+/* follow-up replies: only the newest answer offers them */
+.fups{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.msg.bot:not(:last-child) .fups{display:none}
+.fups .chip{font-size:13px}
+.msg.bot{flex-direction:column;align-items:stretch;gap:12px}
