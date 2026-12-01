@@ -23,11 +23,11 @@ Set "breakdown" ONLY when the latest message asks about a specific company you h
 // Models sometimes echo citation markup. Keep the inner text, drop the tags.
 export function stripCites(text) {
   return String(text || '')
-    .replace(/<\s*cite[^>]*>/gi, '').replace(/<\s*\/\s*cite\s*>/gi, '')   // <cite index="1">x</cite>
-    .replace(/\(\s*cite[^>]*>/gi, '').replace(/<\/?\s*citation[^>]*>/gi, '') // (cite index="3-4">x</cite>
-    .replace(/\s*\[\s*\d+(\s*[-,]\s*\d+)*\s*\]/g, '')                      // [3] [3-4] [3,4]
-    .replace(/[ 	]{2,}/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim();
+    .replace(/[<(]\s*\/?\s*cite(ation)?s?\b[^>]*>/gi, '')    // (cite index="1">, (cite index="3-4">, </cite>
+    .replace(/\s*\[\s*\d+(\s*[-,]\s*\d+)*\s*\]/g, '')        // [3] [3-4] [3,4]
+    .replace(/[ \t]{2,}/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim();
 }
+
 
 // One row per metric: the newest figure wins, strongest evidence breaks a tie. Keeps the reader from seeing two "Verified" numbers for the same thing.
 const RANK = { Verified: 4, Live: 3, Wayback: 2, Claimed: 1, Estimate: 1 };
@@ -42,6 +42,28 @@ export function tidyStats(stats) {
     if (!prev || score[0] > prev.score[0] || (score[0] === prev.score[0] && score[1] > prev.score[1])) best.set(key, { st, score });
   }
   return [...best.values()].map((x) => x.st);
+}
+
+// A story is always shown. If the model picked none, score the stories against what the user said; postiz is the last resort.
+const PATTERNS = [
+  [/free|open.?source|self.?host|give.?away/i, ['postiz', 'web3forms', 'capgo']],
+  [/app|ios|android|mobile|phone/i, ['boothie', 'habitkit', 'mindset']],
+  [/agency|client|service|freelanc|done.?for.?you/i, ['windmill-growth', 'aeo-engine', 'upscale-b2b']],
+  [/ai|llm|chatgpt|image|video|generat/i, ['apiframe', 'stencil-ai', 'aeo-engine']],
+  [/shop|store|ecommerce|cart|shopify/i, ['cartboss', 'boothie']],
+  [/teach|course|school|student|learn|tutor/i, ['codedex', 'mindset']],
+  [/resume|job|career|hiring/i, ['rezi']],
+  [/b2b|sales|lead|cold.?email|linkedin/i, ['gojiberry', 'dm-champ', 'upscale-b2b']],
+  [/audience|youtube|tiktok|follower|content|post/i, ['mindset', 'windmill-growth']],
+  [/develop|api|code|tool|dashboard|analytics/i, ['simple-analytics', 'apiframe', 'capgo']],
+];
+
+export function fallbackSlugs(stories, text) {
+  const t = String(text || '');
+  const named = stories.filter((x) => new RegExp(String.raw`\b` + x.company.replace(/[^\w ]/g, '.') + String.raw`\b`, 'i').test(t)).map((x) => x.slug);
+  if (named.length) return named.slice(0, 1);
+  for (const [re, slugs] of PATTERNS) if (re.test(t)) { const hit = slugs.find((sl) => stories.some((x) => x.slug === sl)); if (hit) return [hit]; }
+  return stories.some((x) => x.slug === 'postiz') ? ['postiz'] : stories.slice(0, 1).map((x) => x.slug);
 }
 
 // --- Playbook: reader preferences from the UI. Unknown keys ignored, everything clamped. ---
@@ -120,7 +142,9 @@ export default async function handler(req, res) {
     const system = SYSTEM + PROMPT('(the company in the latest message)') + groundLine(known) + list + playbookPrompt(pb);
     const { out, seen } = await grok([{ role: 'system', content: system }, ...clean]);
     // Lessons are built from llms.txt, so their URLs are always real: the matched story first, then the model's related picks.
-    const slugs = [...new Set([known?.slug, ...(Array.isArray(out.lesson_slugs) ? out.lesson_slugs : [])].filter(Boolean))];
+    let slugs = [...new Set([known?.slug, ...(Array.isArray(out.lesson_slugs) ? out.lesson_slugs : [])].filter(Boolean))]
+      .filter((sl) => stories.some((x) => x.slug === sl));
+    if (!slugs.length) slugs = fallbackSlugs(stories, clean.map((m) => m.content).join(' ')); // a story is shown every time
     const lessons = slugs.map((sl) => stories.find((x) => x.slug === sl)).filter(Boolean).slice(0, 3)
       .map((x) => ({ title: x.headline, url: x.blogUrl, summary: `${x.summary} ${x.metric_label}: ${x.mrr_display} (${x.verdict_label}, ${x.date}).` }));
     // Links: only URLs the model actually saw in search (Claude), so none are invented.
@@ -164,5 +188,10 @@ if (process.argv[1]?.endsWith('chat.js')) { // self-check: node api/chat.js
     { label: 'GitHub stars', value: '41.2K', evidence: 'Live' },
   ]);
   console.assert(tidied.length === 2 && tidied.some((x) => x.value === '$491,324') && !tidied.some((x) => x.value === '$467,103'), 'tidyStats keeps the dated latest', tidied);
+  const st = [{ slug: 'postiz', company: 'Postiz' }, { slug: 'codedex', company: 'Codédex' }, { slug: 'rezi', company: 'Rezi' }, { slug: 'cartboss', company: 'CartBoss' }];
+  console.assert(fallbackSlugs(st, 'how did Rezi start')[0] === 'rezi', 'named company wins', fallbackSlugs(st, 'how did Rezi start'));
+  console.assert(fallbackSlugs(st, 'I want to teach kids to code')[0] === 'codedex', 'pattern match', fallbackSlugs(st, 'I want to teach kids to code'));
+  console.assert(fallbackSlugs(st, 'my shopify store')[0] === 'cartboss', 'ecommerce pattern', fallbackSlugs(st, 'my shopify store'));
+  console.assert(fallbackSlugs(st, 'hello there')[0] === 'postiz' && fallbackSlugs([], 'x').length === 0, 'last resort', fallbackSlugs(st, 'hello there'));
   console.log('playbook ok');
 }
