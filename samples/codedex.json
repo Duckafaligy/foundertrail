@@ -1,0 +1,314 @@
+{
+ "company": "Codédex",
+ "url": "https://www.codedex.io/",
+ "one_liner": "A game-style website that teaches beginners to code, free to start, with a paid Club for the full course set.",
+ "stats": [
+  {
+   "label": "Monthly recurring revenue",
+   "value": "$78,740",
+   "kind": "verified",
+   "source": "https://trustmrr.com/startup/codedex"
+  },
+  {
+   "label": "Revenue, all-time",
+   "value": "$1,570,827",
+   "kind": "verified",
+   "source": "https://trustmrr.com/startup/codedex"
+  },
+  {
+   "label": "Active subscriptions",
+   "value": "6,289",
+   "kind": "verified",
+   "source": "https://trustmrr.com/startup/codedex"
+  },
+  {
+   "label": "Revenue, last 12 months",
+   "value": "$885,474",
+   "kind": "verified",
+   "source": "https://trustmrr.com/startup/codedex.md"
+  },
+  {
+   "label": "Revenue in Oct 2026",
+   "value": "$65,681",
+   "kind": "verified",
+   "source": "https://trustmrr.com/startup/codedex.md"
+  },
+  {
+   "label": "Club price",
+   "value": "$9.99 / month, billed yearly",
+   "kind": "verified",
+   "source": "https://www.codedex.io/pricing"
+  },
+  {
+   "label": "Learners (site claim)",
+   "value": "2m+",
+   "kind": "claimed",
+   "source": "https://www.codedex.io/pricing"
+  }
+ ],
+ "timeline": [
+  {
+   "date": "2022-07",
+   "event": "Announced version 1.0 of the learn-to-code platform",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2022-11",
+   "event": "Launched on Product Hunt",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2023-04",
+   "event": "Said tens of thousands had signed up, from 174 countries",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2025-12",
+   "event": "First month in the verified timeline: $65,068",
+   "metric": 65068,
+   "metric_label": "Revenue each month (Nov 2026 is the month so far)"
+  },
+  {
+   "date": "2026-01",
+   "event": "$70,201 (Verified, TrustMRR, read from Stripe)",
+   "metric": 70201,
+   "metric_label": "Revenue each month (Nov 2026 is the month so far)"
+  },
+  {
+   "date": "2026-02",
+   "event": "$67,626 (Verified, TrustMRR, read from Stripe)",
+   "metric": 67626,
+   "metric_label": "Revenue each month (Nov 2026 is the month so far)"
+  },
+  {
+   "date": "2026-03",
+   "event": "$76,010 (Verified, TrustMRR, read from Stripe)",
+   "metric": 76010,
+   "metric_label": "Revenue each month (Nov 2026 is the month so far)"
+  },
+  {
+   "date": "2026-04",
+   "event": "$76,454 (Verified, TrustMRR, read from Stripe)",
+   "metric": 76454,
+   "metric_label": "Revenue each month (Nov 2026 is the month so far)"
+  },
+  {
+   "date": "2026-05",
+   "event": "$80,178 (Verified, TrustMRR, read from Stripe)",
+   "metric": 80178,
+   "metric_label": "Revenue each month (Nov 2026 is the month so far)"
+  },
+  {
+   "date": "2026-06",
+   "event": "$77,826 (Verified, TrustMRR, read from Stripe)",
+   "metric": 77826,
+   "metric_label": "Revenue each month (Nov 2026 is the month so far)"
+  },
+  {
+   "date": "2026-07",
+   "event": "Best verified month so far: $80,384",
+   "metric": 80384,
+   "metric_label": "Revenue each month (Nov 2026 is the month so far)"
+  },
+  {
+   "date": "2026-08",
+   "event": "$80,284 (Verified, TrustMRR, read from Stripe)",
+   "metric": 80284,
+   "metric_label": "Revenue each month (Nov 2026 is the month so far)"
+  },
+  {
+   "date": "2026-09",
+   "event": "$75,597 (Verified, TrustMRR, read from Stripe)",
+   "metric": 75597,
+   "metric_label": "Revenue each month (Nov 2026 is the month so far)"
+  },
+  {
+   "date": "2026-10",
+   "event": "$65,681 (Verified, TrustMRR, read from Stripe)",
+   "metric": 65681,
+   "metric_label": "Revenue each month (Nov 2026 is the month so far)"
+  },
+  {
+   "date": "2026-11",
+   "event": "$79,024 MRR and 6,310 active subscriptions. Read from Stripe by TrustMRR.",
+   "metric": 78740,
+   "metric_label": "Revenue each month (Nov 2026 is the month so far)"
+  }
+ ],
+ "moves": [
+  {
+   "title": "Start from what keeps beginners from quitting",
+   "detail": "The founder came from years of teaching and ed-tech work. The bet was that games and real projects keep new coders going."
+  },
+  {
+   "title": "Launch on Product Hunt, then the first 100,000 learners",
+   "detail": "A Product Hunt launch, monthly challenges and small game features took Codédex to 100,000 registered users in about a year, and a first funding round."
+  },
+  {
+   "title": "Free to start, pay for the full version",
+   "detail": "The free plan covers the basics. Club, the paid plan, changed price and shape several times; today it shows $9.99 a month on a yearly plan."
+  },
+  {
+   "title": "From $65K to $80K a month in eight months",
+   "detail": "The company's own posts describe a jump in visitors and users through 2025. Stripe data read by TrustMRR then shows revenue climbing from $65K to $80K a month by mid-2026."
+  },
+  {
+   "title": "$79K MRR, but monthly revenue has slipped",
+   "detail": "MRR is $79,024, yet revenue each month has fallen since August. We could not find out why."
+  }
+ ],
+ "fact_check": [
+  {
+   "claim": "How many learners it has",
+   "finding": "Built In lists over 100,000 registered users in 192 countries. The company's pricing page says a community of 2m+ learners, and TrustMRR lists an estimated 2,000,000 users (founder-provided). A Product Hunt post also claims 1M+. We could not verify any of them.",
+   "status": "differs"
+  },
+  {
+   "claim": "MRR vs monthly revenue",
+   "finding": "TrustMRR shows $79,024 MRR but only $65,681 collected in Oct 2026 and $61,472 so far in Nov. MRR counts current subscriptions each month, while revenue counts money collected. We could not verify why they differ.",
+   "status": "couldn't verify"
+  },
+  {
+   "claim": "Founded in November 2022",
+   "finding": "TrustMRR lists the founded date as Nov 2022, and the team says it launched on Product Hunt that month. The founder's own post announced v1.0 in July 2022. Dates may mean different things (first launch vs. relaunch).",
+   "status": "differs"
+  }
+ ],
+ "copy_it": [
+  "Write down the one reason people quit learning the thing you teach.",
+  "List three game features (points, badges, levels) that could fit your project.",
+  "Post your project on a community site where new products are shared.",
+  "Draw a free plan and a paid plan on one page. What goes in each?",
+  "Find a TrustMRR page for a company you like and read its monthly revenue table.",
+  "Compare two numbers for one company (like MRR and monthly revenue) and note if they disagree."
+ ],
+ "sources": [
+  {
+   "title": "TrustMRR: Codédex",
+   "url": "https://trustmrr.com/startup/codedex"
+  },
+  {
+   "title": "TrustMRR: Codédex (Markdown profile)",
+   "url": "https://trustmrr.com/startup/codedex.md"
+  },
+  {
+   "title": "Codédex homepage",
+   "url": "https://www.codedex.io/"
+  },
+  {
+   "title": "Codédex pricing",
+   "url": "https://www.codedex.io/pricing"
+  },
+  {
+   "title": "Glitch: Q&A with the founder",
+   "url": "https://blog.glitch.com/post/making-learning-to-code-fun-a-qa-with-sonny-li-codedex"
+  },
+  {
+   "title": "Codédex on dev.to: 8-bit learn to code platform",
+   "url": "https://dev.to/codedex/8-bit-learn-to-code-platform-20cl"
+  },
+  {
+   "title": "Built In: Codédex",
+   "url": "https://builtin.com/company/codedex"
+  },
+  {
+   "title": "Product Hunt: Codédex v1.0",
+   "url": "https://www.producthunt.com/p/codedex/codedex-v1-0?page=2"
+  },
+  {
+   "title": "YouTube: a16z SPEEDRUN Application Video (Oct 2024)",
+   "url": "https://www.youtube.com/watch?v=wKOhez33D1Y"
+  },
+  {
+   "title": "Codédex on dev.to: Product Hunt launch post",
+   "url": "https://dev.to/codedex/codedex-launch-on-product-hunt-13o8"
+  },
+  {
+   "title": "Codédex on dev.to: User Interviews for Dummies",
+   "url": "https://dev.to/codedex/user-interviews-for-dummies-1775"
+  },
+  {
+   "title": "Wayback Machine: codedex.io, May 2022",
+   "url": "https://web.archive.org/web/20220514220839/https://www.codedex.io/"
+  },
+  {
+   "title": "Product Hunt: Codédex launches",
+   "url": "https://www.producthunt.com/products/codedex/launches"
+  },
+  {
+   "title": "Codédex blog: We Raised Pre-Seed Funding!",
+   "url": "https://www.codedex.io/blog/pre-seed-announcement"
+  },
+  {
+   "title": "Codédex blog: Pricing Page Update and Sunsetting Club 4 Life",
+   "url": "https://www.codedex.io/blog/pricing-page-club-4-life"
+  },
+  {
+   "title": "Codédex blog: Update, January 2025",
+   "url": "https://www.codedex.io/blog/codedex-update-january-2025"
+  },
+  {
+   "title": "Codédex blog: Introducing Localized Pricing",
+   "url": "https://www.codedex.io/blog/introducing-localized-pricing"
+  },
+  {
+   "title": "Codédex blog: Update, February 2025",
+   "url": "https://www.codedex.io/blog/codedex-update-february-2025"
+  },
+  {
+   "title": "Codédex blog: Update, March 2025",
+   "url": "https://www.codedex.io/blog/codedex-update-march-2025"
+  },
+  {
+   "title": "Codédex blog: Update, April 2025",
+   "url": "https://www.codedex.io/blog/codedex-update-april-2025"
+  },
+  {
+   "title": "Codédex blog: Update, May 2025",
+   "url": "https://www.codedex.io/blog/codedex-update-may-2025"
+  },
+  {
+   "title": "YouTube: What We Shipped to Reach 860,000 Monthly Visitors (Q1 Update)",
+   "url": "https://www.youtube.com/watch?v=k95j4eQ4HTU"
+  },
+  {
+   "title": "Codédex blog: Update, Q3 2025",
+   "url": "https://www.codedex.io/blog/codedex-update-q3-2025"
+  },
+  {
+   "title": "Codédex blog: Update, Q4 2025",
+   "url": "https://www.codedex.io/blog/codedex-update-q4-2025"
+  },
+  {
+   "title": "Codédex blog: Update, Q1 2026",
+   "url": "https://www.codedex.io/blog/codedex-update-q1-2026"
+  },
+  {
+   "title": "Codédex blog: Update, Q2 2026",
+   "url": "https://www.codedex.io/blog/codedex-update-q2-2026"
+  },
+  {
+   "title": "Codédex blog: Update, Q3 2026",
+   "url": "https://www.codedex.io/blog/codedex-update-q3-2026"
+  },
+  {
+   "title": "Codédex blog: Hello! (and Goodbye…), the marketing lead's farewell",
+   "url": "https://www.codedex.io/blog/hello-and-goodbye"
+  },
+  {
+   "title": "Harvard Magazine: Will future online education become limited to professional degrees?",
+   "url": "https://www.harvardmagazine.com/2019/01/mooc"
+  },
+  {
+   "title": "Duolingo blog: The habit-building research behind your Duolingo streak",
+   "url": "https://blog.duolingo.com/how-duolingo-streak-builds-habit"
+  },
+  {
+   "title": "RevenueCat: The State of Subscription Apps in 10 minutes (2026)",
+   "url": "https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026"
+  }
+ ]
+}

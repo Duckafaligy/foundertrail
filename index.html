@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FounderTrail: any startup's story, researched in 60 seconds</title>
+<meta name="description" content="Type any startup. Grok researches it live on the web and X and gives you a breakdown: why the revenue line moved, a fact check, and what you could copy.">
+<meta name="theme-color" content="#07070A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307070A'/%3E%3Cpath d='M6 23 L13 16 L18 19 L26 9' fill='none' stroke='%23FF4D1F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="FounderTrail home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 23 L13 16 L18 19 L26 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    FounderTrail
+  </a>
+  <span class="powered">Researched live with Grok</span>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <h1 class="sr">FounderTrail: research any startup</h1>
+    <form class="search" id="form" autocomplete="off">
+      <label for="q" class="sr">Startup name</label>
+      <input id="q" name="q" type="text" placeholder="Type any startup, e.g. Notion" maxlength="80" required>
+      <button type="submit" id="go">Research</button>
+    </form>
+    <div class="chips" id="chips">
+      <span class="chips-l">Instant samples:</span>
+      <button type="button" class="chip" data-sample="postiz">Postiz</button>
+      <button type="button" class="chip" data-sample="codedex">Codédex</button>
+      <button type="button" class="chip" data-sample="rezi">Rezi</button>
+    </div>
+  </section>
+
+  <section class="loading" id="loading" hidden aria-live="polite">
+    <div class="ld-head">
+      <span class="ld-name" id="ldName"></span>
+      <span class="ld-time" id="ldTime">0s</span>
+    </div>
+    <ol class="steps" id="steps">
+      <li>Searching X for the founder's posts…</li>
+      <li>Reading the web…</li>
+      <li>Building the timeline…</li>
+      <li>Checking numbers…</li>
+      <li>Writing what you can copy…</li>
+    </ol>
+    <div class="bar"><i id="barFill"></i></div>
+    <p class="ld-note">Live research takes 20 to 60 seconds. Bored? <button type="button" class="link" data-sample="postiz">See a finished one</button></p>
+  </section>
+
+  <section class="error" id="error" hidden role="alert">
+    <p id="errMsg">Something went wrong.</p>
+    <p class="err-sub">The samples below work offline:</p>
+    <div class="chips">
+      <button type="button" class="chip" data-sample="postiz">Postiz</button>
+      <button type="button" class="chip" data-sample="codedex">Codédex</button>
+      <button type="button" class="chip" data-sample="rezi">Rezi</button>
+    </div>
+  </section>
+
+  <article class="result" id="result" hidden></article>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

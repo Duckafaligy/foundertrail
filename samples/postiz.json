@@ -1,0 +1,347 @@
+{
+ "company": "Postiz",
+ "url": "https://postiz.com",
+ "one_liner": "A social media scheduler built by one main developer. Free to self-host (run it on your own server), paid to use hosted.",
+ "stats": [
+  {
+   "label": "Monthly recurring revenue",
+   "value": "$491,324",
+   "kind": "verified",
+   "source": "https://trustmrr.com/startup/postiz"
+  },
+  {
+   "label": "Revenue, all-time",
+   "value": "$2,198,315",
+   "kind": "verified",
+   "source": "https://trustmrr.com/startup/postiz"
+  },
+  {
+   "label": "Active subscriptions",
+   "value": "14,463",
+   "kind": "verified",
+   "source": "https://trustmrr.com/startup/postiz"
+  },
+  {
+   "label": "GitHub stars",
+   "value": "41,810",
+   "kind": "verified",
+   "source": "https://github.com/gitroomhq/postiz-app"
+  },
+  {
+   "label": "Starting price",
+   "value": "$29/mo",
+   "kind": "verified",
+   "source": "https://web.archive.org/web/20240921002655/https://postiz.com/pricing"
+  }
+ ],
+ "timeline": [
+  {
+   "date": "2024-01",
+   "event": "Starts building Postiz. After dropping his first product, Gitroom.",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2024-06",
+   "event": "$12K on SEO, little traffic. A brand-new domain, so he cut the channel.",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2024-09",
+   "event": "Open-sources it. Launch weeks on Hacker News, Reddit, Dev.to and Product Hunt.",
+   "metric": 700,
+   "metric_label": "Monthly revenue"
+  },
+  {
+   "date": "2025-06",
+   "event": "n8n node, API, affiliates. Builds for the people who automate their posting.",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2025-07",
+   "event": "$6,523 (Claimed, Founder, Dev.to)",
+   "metric": 6523,
+   "metric_label": "Monthly revenue"
+  },
+  {
+   "date": "2025-08",
+   "event": "$12,648 (Claimed, Founder, Dev.to)",
+   "metric": 12648,
+   "metric_label": "Monthly revenue"
+  },
+  {
+   "date": "2025-11",
+   "event": "$14K a month, burned out. Over a year of slow growth after going open source.",
+   "metric": 14000,
+   "metric_label": "Monthly revenue"
+  },
+  {
+   "date": "2026-02",
+   "event": "Ready for the OpenClaw wave. An MCP server and an OpenClaw skill already; a command-line tool within days.",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2026-03",
+   "event": "$21,000 (Sources differ, Superframeworks case study)",
+   "metric": 21000,
+   "metric_label": "Monthly revenue"
+  },
+  {
+   "date": "2026-04",
+   "event": "$80,000 (Claimed, Superframeworks case study)",
+   "metric": 80000,
+   "metric_label": "Monthly revenue"
+  },
+  {
+   "date": "2026-06",
+   "event": "$118,000 (Claimed, Superframeworks case study)",
+   "metric": 118000,
+   "metric_label": "Monthly revenue"
+  },
+  {
+   "date": "2026-07",
+   "event": "$145,000 (Claimed, Founder, via Superframeworks)",
+   "metric": 145000,
+   "metric_label": "Monthly revenue"
+  },
+  {
+   "date": "2026-09",
+   "event": "Weekly X content system. One idea a week: a video, clips, then a long article.",
+   "metric": 186713,
+   "metric_label": "Monthly revenue"
+  },
+  {
+   "date": "2026-11",
+   "event": "$484,632 a month. Read from Stripe by TrustMRR.",
+   "metric": 491324,
+   "metric_label": "Monthly revenue"
+  }
+ ],
+ "moves": [
+  {
+   "title": "A tiny market, dropped fast",
+   "detail": "Before Postiz he ran a LinkedIn tool that never paid the bills, then learned how open-source projects get found at another company. His next product, Gitroom, made some money, but the market was too small, so he moved on after about six months."
+  },
+  {
+   "title": "$12K on SEO that didn't work",
+   "detail": "Postiz started as a regular scheduler that looked like Buffer or Hootsuite. He paid for SEO articles on a brand-new site, got almost no traffic, and cut the channel."
+  },
+  {
+   "title": "Free gets attention, not revenue",
+   "detail": "He gave the code away, ran launch weeks and climbed GitHub. Stars grew fast. The money took more than a year to follow."
+  },
+  {
+   "title": "Build for the automators",
+   "detail": "People were posting through Postiz from n8n automations. He built an n8n node and a better API for them and leaned on affiliates, because people who automate their posting tend to stay."
+  },
+  {
+   "title": "Ready when AI agents went viral",
+   "detail": "When OpenClaw went viral, Postiz already had an API, an MCP server and an OpenClaw skill. A popular article used Postiz, signups jumped, and he shipped a command-line tool within days."
+  },
+  {
+   "title": "One idea, packaged many ways",
+   "detail": "A weekly system on X turns one useful video into clips and a long article, and creators post short videos every day."
+  }
+ ],
+ "fact_check": [
+  {
+   "claim": "Monthly recurring revenue",
+   "finding": "TrustMRR reads it straight from Stripe: $484,632, updated Nov 28 2026.",
+   "status": "verified"
+  },
+  {
+   "claim": "When Postiz started",
+   "finding": "We couldn't verify it. TrustMRR says July 2024, the founder says he \"started Postiz\" in September 2024, and a case study says work began in January 2024.",
+   "status": "couldn't verify"
+  },
+  {
+   "claim": "Revenue in March 2026",
+   "finding": "A case study says $21K. The founder said \"$45,000 per month\" in a Mixergy interview published Mar 11 2026. The chart uses $21K and shows $45K as a second point.",
+   "status": "differs"
+  },
+  {
+   "claim": "$12,648 in \"August 2024\"",
+   "finding": "The same article lists $6,523 for July 2025 and says August nearly doubled it, so August 2025 is almost certainly what was meant. The chart uses Aug 2025.",
+   "status": "couldn't verify"
+  },
+  {
+   "claim": "$186K (Sep 2026) to $484K (Nov 2026)",
+   "finding": "Public numbers show $186,713 (Sep 2026, Postiz blog) and $484,632 MRR (Nov 28 2026, TrustMRR). We couldn't verify what drove the jump.",
+   "status": "couldn't verify"
+  },
+  {
+   "claim": "\"A single developer\"",
+   "finding": "From the founder's 2025 article title. Team size today isn't public.",
+   "status": "couldn't verify"
+  }
+ ],
+ "copy_it": [
+  "Pick one place your users already hang out and post there every time you ship something, even small updates.",
+  "Give something away free and charge for the convenient version, the way Postiz is free to self-host and paid to use hosted.",
+  "Build a plug-in for a tool that's growing fast right now, like AI agents or n8n. It's cheap for one person and puts you where new users are looking.",
+  "Find your most active users and build for them. Postiz followed the automation crowd instead of competing with Buffer.",
+  "Don't pay for SEO on a brand-new site. Write a few useful posts yourself and spend the money elsewhere.",
+  "Plan for a long flat stretch. Postiz stayed under $15K a month for about 14 months after going open source. Pace yourself around school."
+ ],
+ "sources": [
+  {
+   "title": "TrustMRR: Postiz",
+   "url": "https://trustmrr.com/startup/postiz"
+  },
+  {
+   "title": "GitHub: gitroomhq/postiz-app",
+   "url": "https://github.com/gitroomhq/postiz-app"
+  },
+  {
+   "title": "Wayback Machine: postiz.com",
+   "url": "https://web.archive.org/web/20240703150110/https://postiz.com/"
+  },
+  {
+   "title": "The founder on Dev.to",
+   "url": "https://dev.to/nevodavid/i-did-it-my-open-source-company-now-makes-142k-monthly-as-a-single-developer-1179"
+  },
+  {
+   "title": "Mixergy interview",
+   "url": "https://mixergy.com/interviews/revenue-jumped-when-he-sold-to-ai-agents/"
+  },
+  {
+   "title": "Superframeworks case study",
+   "url": "https://superframeworks.com/case-study/postiz"
+  },
+  {
+   "title": "Postiz blog",
+   "url": "https://postiz.com/blog/saas-marketing-strategy-chatgpt-astra-2-2m-arr"
+  },
+  {
+   "title": "Wayback Machine: postiz.com/blog, July 2024",
+   "url": "https://web.archive.org/web/20240703171752/https://postiz.com/blog"
+  },
+  {
+   "title": "Wayback Machine: postiz.com/blog, September 2024",
+   "url": "https://web.archive.org/web/20240913193350/https://postiz.com/blog"
+  },
+  {
+   "title": "notJust.dev interview",
+   "url": "https://www.youtube.com/watch?v=Ul2LaZIPqMY"
+  },
+  {
+   "title": "Starter Story interview",
+   "url": "https://www.youtube.com/watch?v=RPM4ImzcIFc"
+  },
+  {
+   "title": "The founder on Dev.to, Sep 2024",
+   "url": "https://dev.to/nevodavid/how-i-built-my-open-source-social-media-scheduling-tool-dih"
+  },
+  {
+   "title": "Ahrefs: search traffic study",
+   "url": "https://ahrefs.com/blog/search-traffic-study/"
+  },
+  {
+   "title": "Ahrefs: how long it takes to rank",
+   "url": "https://ahrefs.com/blog/how-long-does-it-take-to-rank/"
+  },
+  {
+   "title": "Hacker News: Show HN posts for Postiz",
+   "url": "https://news.ycombinator.com/item?id=42194248"
+  },
+  {
+   "title": "Product Hunt: Postiz",
+   "url": "https://www.producthunt.com/products/postiz"
+  },
+  {
+   "title": "The founder on Dev.to, Nov 2024: $700 a month",
+   "url": "https://dev.to/nevodavid/i-am-making-700-monthly-with-my-open-source-scheduling-tool-you-can-do-it-too-33o7"
+  },
+  {
+   "title": "The founder on Dev.to, Dec 2024: it blew up",
+   "url": "https://dev.to/nevodavid/i-built-an-open-source-social-media-scheduling-and-it-blew-up-415e"
+  },
+  {
+   "title": "The founder on Dev.to, Oct 2022: Linvo",
+   "url": "https://dev.to/nevodavid/i-turned-my-startup-into-open-source-4efh"
+  },
+  {
+   "title": "The founder on Dev.to, Oct 2022: why Novu",
+   "url": "https://dev.to/nevodavid/why-i-started-to-work-at-novu-things-that-you-dont-want-to-hear-jdn"
+  },
+  {
+   "title": "The founder on Dev.to, Mar 2024: the Gitroom Platform",
+   "url": "https://dev.to/github20k/my-new-open-source-repository-to-schedule-all-your-content-2f2a"
+  },
+  {
+   "title": "The founder on Dev.to, Sep 2023: do stars equal money?",
+   "url": "https://dev.to/github20k/do-github-stars-money--348a"
+  },
+  {
+   "title": "Runa Capital: ROSS Index 2022",
+   "url": "https://runacap.com/ross-index/annual-2022/"
+  },
+  {
+   "title": "SyntaxGTM interview",
+   "url": "https://www.youtube.com/watch?v=iyrzsoEniS8"
+  },
+  {
+   "title": "Starter Story interview, Jul 2026",
+   "url": "https://www.youtube.com/watch?v=n7Obxh9-Rc8"
+  },
+  {
+   "title": "GitHub: Postiz releases",
+   "url": "https://github.com/gitroomhq/postiz-app/releases"
+  },
+  {
+   "title": "Wayback Machine: postiz.com, December 2024",
+   "url": "https://web.archive.org/web/20241204125657/https://postiz.com/"
+  },
+  {
+   "title": "Wayback Machine: postiz.com, July 2025",
+   "url": "https://web.archive.org/web/20250704110630/https://postiz.com/"
+  },
+  {
+   "title": "Wayback Machine: postiz.com, November 2025",
+   "url": "https://web.archive.org/web/20251101211025/https://postiz.com/"
+  },
+  {
+   "title": "Wayback Machine: postiz.com, April 2026",
+   "url": "https://web.archive.org/web/20260403000422/https://postiz.com/"
+  },
+  {
+   "title": "npm: n8n-nodes-postiz",
+   "url": "https://registry.npmjs.org/n8n-nodes-postiz"
+  },
+  {
+   "title": "npm: postiz (the CLI)",
+   "url": "https://registry.npmjs.org/postiz"
+  },
+  {
+   "title": "The founder on Dev.to, Apr 2025: the MCP server",
+   "url": "https://dev.to/nevodavid/your-last-mcp-to-schedule-all-your-social-posts-al4"
+  },
+  {
+   "title": "ChartMogul: customer churn rate",
+   "url": "https://help.chartmogul.com/article/203-chart-customer-churn-rate"
+  },
+  {
+   "title": "PostFast: best recurring affiliate programs",
+   "url": "https://postfa.st/blog/best-recurring-affiliate-programs"
+  },
+  {
+   "title": "An X article about an OpenClaw agent",
+   "url": "https://x.com/oliverhenry/status/2022011925903667547"
+  },
+  {
+   "title": "GitHub: openclaw/openclaw",
+   "url": "https://github.com/openclaw/openclaw"
+  },
+  {
+   "title": "Study: Six Million (Suspected) Fake Stars in GitHub",
+   "url": "https://arxiv.org/abs/2412.13459"
+  },
+  {
+   "title": "FTC: Disclosures 101 for Social Media Influencers",
+   "url": "https://web.archive.org/web/20261128010707/https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers"
+  }
+ ]
+}

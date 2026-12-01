@@ -1,0 +1,343 @@
+{
+ "company": "Rezi",
+ "url": "https://www.rezi.ai",
+ "one_liner": "An AI resume builder that helps job seekers write resumes that get past hiring software.",
+ "stats": [
+  {
+   "label": "MRR",
+   "value": "$228,390",
+   "kind": "verified",
+   "source": "https://trustmrr.com/startup/rezi"
+  },
+  {
+   "label": "Revenue in Oct 2026",
+   "value": "$216,471",
+   "kind": "verified",
+   "source": "https://trustmrr.com/startup/rezi"
+  },
+  {
+   "label": "Revenue, all-time",
+   "value": "$10,649,505",
+   "kind": "verified",
+   "source": "https://trustmrr.com/startup/rezi"
+  },
+  {
+   "label": "Users (Rezi's homepage claim)",
+   "value": "4.5M",
+   "kind": "claimed",
+   "source": "https://web.archive.org/web/20261012004025/https://rezi.ai/"
+  },
+  {
+   "label": "First product price",
+   "value": "about $9.69",
+   "kind": "claimed",
+   "source": "https://www.starterstory.com/stories/ai-powered-free-ats-resume-builder"
+  }
+ ],
+ "timeline": [
+  {
+   "date": "2015-05",
+   "event": "Posted an ATS-friendly resume template on Reddit for anyone to use",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2019-01",
+   "event": "Sold the template as a Word file with a guide for about $9.69",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2019-09",
+   "event": "Launched as a web app with a paid Pro upgrade",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2019-11",
+   "event": "Did an AMA on Reddit's r/IAmA",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2020-01",
+   "event": "Ran a deal on AppSumo during the pandemic",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2020-12",
+   "event": "Added GPT-3 to write resume content",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2023-10",
+   "event": "Gave away its most expensive plan for free; the founder says it brought just under 70,000 signups in one day",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2024-01",
+   "event": "Stopped paid ads after a year and leaned on search traffic",
+   "metric": null,
+   "metric_label": null
+  },
+  {
+   "date": "2025-12",
+   "event": "$217,472",
+   "metric": 217472,
+   "metric_label": "Revenue each month"
+  },
+  {
+   "date": "2026-01",
+   "event": "$253,340",
+   "metric": 253340,
+   "metric_label": "Revenue each month"
+  },
+  {
+   "date": "2026-02",
+   "event": "$249,561",
+   "metric": 249561,
+   "metric_label": "Revenue each month"
+  },
+  {
+   "date": "2026-03",
+   "event": "$268,415",
+   "metric": 268415,
+   "metric_label": "Revenue each month"
+  },
+  {
+   "date": "2026-04",
+   "event": "$275,551",
+   "metric": 275551,
+   "metric_label": "Revenue each month"
+  },
+  {
+   "date": "2026-05",
+   "event": "$269,975",
+   "metric": 269975,
+   "metric_label": "Revenue each month"
+  },
+  {
+   "date": "2026-06",
+   "event": "$250,274",
+   "metric": 250274,
+   "metric_label": "Revenue each month"
+  },
+  {
+   "date": "2026-07",
+   "event": "$249,541",
+   "metric": 249541,
+   "metric_label": "Revenue each month"
+  },
+  {
+   "date": "2026-08",
+   "event": "$247,272",
+   "metric": 247272,
+   "metric_label": "Revenue each month"
+  },
+  {
+   "date": "2026-09",
+   "event": "$225,184",
+   "metric": 225184,
+   "metric_label": "Revenue each month"
+  },
+  {
+   "date": "2026-10",
+   "event": "$216,471",
+   "metric": 216471,
+   "metric_label": "Revenue each month"
+  }
+ ],
+ "moves": [
+  {
+   "title": "A template on Reddit",
+   "detail": "The founder finished college with a 2.2 GPA (grade point average, a school score out of 4) but still got interviews at Google, Dropbox and Goldman Sachs. He put that down to one thing: his resume."
+  },
+  {
+   "title": "Four slow years",
+   "detail": "In 2016 the founder moved to South Korea and taught English to keep a visa while he built Rezi on the side. The Korea Times later reported that he saw Korea as a key Asian market for growing the company."
+  },
+  {
+   "title": "Launch as a paid app",
+   "detail": "Rezi launched as a web app with accounts and a paid Pro upgrade in September 2019. A pricing page captured in late August 2019 shows the plan: Basic free for one resume, Pro at $19 a month for unlimited resumes, and a claim of \"over 100,000 job seekers helped since June 2015\"."
+  },
+  {
+   "title": "First in line for AI writing",
+   "detail": "On June 11, 2020 OpenAI opened an API (a way for other apps to plug in) for its GPT-3 family of AI text models, in private beta. Rezi says it added GPT-3 to its resume workflow in December 2020."
+  },
+  {
+   "title": "The ChatGPT wave",
+   "detail": "When ChatGPT arrived at the end of 2022, suddenly everyone wanted to try AI writing. Rezi was already an AI resume builder."
+  },
+  {
+   "title": "Search, not ads",
+   "detail": "By 2024 Rezi had tried paying for growth and given up on it. \"We no longer run ads - we've spent about 15K a month for the last year attempting to have a +1 ROAS,\" the founder told Starter Story."
+  }
+ ],
+ "fact_check": [
+  {
+   "claim": "The free-plan giveaway brought just under 70,000 signups in one day in October 2023",
+   "finding": "Rezi's own 2023 review mentions 55,376 new users in less than a day in November 2023, without saying why. If it's the same day, the month and the number differ.",
+   "status": "differs"
+  },
+  {
+   "claim": "Team size",
+   "finding": "The same page says 15 employees in one place and 11 in another. Rezi's 2023 review says 12. TrustMRR lists 1 founder, which counts founders, not staff.",
+   "status": "differs"
+  },
+  {
+   "claim": "$215K revenue a month",
+   "finding": "TrustMRR's monthly series starts in Dec 2025, so we can't check Aug 2024. Since then every month has been between $216,471 and $275,551.",
+   "status": "couldn't verify"
+  },
+  {
+   "claim": "$5M+ in lifetime revenue",
+   "finding": "TrustMRR shows $10,641,968 all-time on Nov 28 2026, and $2,723,056 of that came in Dec 2025 to Oct 2026 alone. That is consistent with $5M+ in March 2025, but no verified number shows the total on that date, so we can't confirm it.",
+   "status": "couldn't verify"
+  }
+ ],
+ "copy_it": [
+  "Make one template, checklist or guide that solves a problem you just solved for yourself, and post it free in the subreddit where people ask about it.",
+  "Count how many people download or ask for it in a week. That is your first proof.",
+  "Offer a paid version that does the boring part for them, even if it's just a file and a guide.",
+  "Build the smallest tool that works (a form that fills in your template) instead of waiting to build the full app.",
+  "Pick one new AI feature and test whether it saves your user five minutes.",
+  "Write one helpful page that answers a question people search for, and check in a month whether anyone found it."
+ ],
+ "sources": [
+  {
+   "title": "TrustMRR: Rezi",
+   "url": "https://trustmrr.com/startup/rezi"
+  },
+  {
+   "title": "Rezi blog: 0 to 1 million users",
+   "url": "https://www.rezi.ai/posts/0-to-1-million-users"
+  },
+  {
+   "title": "Rezi blog: 2023 year in review",
+   "url": "https://www.rezi.ai/posts/year-in-review-2023"
+  },
+  {
+   "title": "Starter Story interview",
+   "url": "https://www.starterstory.com/stories/ai-powered-free-ats-resume-builder"
+  },
+  {
+   "title": "Reddit r/IAmA thread",
+   "url": "https://www.reddit.com/r/IAmA/comments/dwaa36/"
+  },
+  {
+   "title": "We Are Founders article",
+   "url": "https://www.wearefounders.uk/from-resume-template-to-5m-saas-how-jacob-built-rezi/"
+  },
+  {
+   "title": "Wayback Machine: rezi.ai",
+   "url": "https://web.archive.org/web/20230105083310/https://rezi.ai/"
+  },
+  {
+   "title": "Product Hunt: Rezi launches",
+   "url": "https://www.producthunt.com/products/rezi/launches"
+  },
+  {
+   "title": "Wayback Machine: rezi.io, January 2016",
+   "url": "https://web.archive.org/web/20160114181838/https://rezi.io/"
+  },
+  {
+   "title": "Wayback Machine: rezi.io, August 2018",
+   "url": "https://web.archive.org/web/20180830181208/https://rezi.io/"
+  },
+  {
+   "title": "Wayback Machine: rezi.io/pricing, August 2019",
+   "url": "https://web.archive.org/web/20190826000655/https://rezi.io/pricing"
+  },
+  {
+   "title": "Wayback Machine: rezi.io/pricing, August 2020",
+   "url": "https://web.archive.org/web/20200809233507/https://rezi.io/pricing"
+  },
+  {
+   "title": "Arctic Shift Reddit archive: the 2019 AMA post",
+   "url": "https://arctic-shift.photon-reddit.com/api/posts/ids?ids=dwaa36"
+  },
+  {
+   "title": "Arctic Shift Reddit archive: the founder's AMA replies",
+   "url": "https://arctic-shift.photon-reddit.com/api/comments/search?link_id=dwaa36&author=rezi_io&limit=100"
+  },
+  {
+   "title": "The Korea Times",
+   "url": "https://www.koreatimes.co.kr/economy/20200206/american-entrepreneur-confident-to-revamp-korean-resume-market"
+  },
+  {
+   "title": "Wayback Machine: StackSocial Rezi lifetime deal, January 2020",
+   "url": "https://web.archive.org/web/20200102231149/https://stacksocial.com/sales/rezi-resume-software-for-serious-job-seekers-lifetime-subscription"
+  },
+  {
+   "title": "Wayback Machine: AppSumo Rezi page, May 2020",
+   "url": "https://web.archive.org/web/20200531114708/https://appsumo.com/rezi/"
+  },
+  {
+   "title": "OpenAI: OpenAI API",
+   "url": "https://openai.com/index/openai-api/"
+  },
+  {
+   "title": "Wayback Machine: rezi.ai/pricing, April 2021",
+   "url": "https://web.archive.org/web/20210418055704/https://rezi.ai/pricing"
+  },
+  {
+   "title": "Wayback Machine: rezi.ai, March 2021",
+   "url": "https://web.archive.org/web/20210322084409/https://rezi.ai/"
+  },
+  {
+   "title": "Wayback Machine: rezi.ai/pricing, March 2023",
+   "url": "https://web.archive.org/web/20230324223408/https://rezi.ai/pricing"
+  },
+  {
+   "title": "Wayback Machine: rezi.ai/pricing, July 2023",
+   "url": "https://web.archive.org/web/20230713032931/https://rezi.ai/pricing"
+  },
+  {
+   "title": "Wayback Machine: rezi.ai, July 2024",
+   "url": "https://web.archive.org/web/20240702192452/https://rezi.ai/"
+  },
+  {
+   "title": "Rezi pricing page",
+   "url": "https://www.rezi.ai/pricing"
+  },
+  {
+   "title": "TheLadders: Eye-Tracking Study",
+   "url": "https://www.theladders.com/static/images/basicSite/pdfs/TheLadders-EyeTracking-StudyC2.pdf"
+  },
+  {
+   "title": "Jobscan: 2026 ATS usage report",
+   "url": "https://www.jobscan.co/blog/fortune-500-use-applicant-tracking-systems/"
+  },
+  {
+   "title": "Lenny's Newsletter: free-to-paid conversion",
+   "url": "https://www.lennysnewsletter.com/p/what-is-a-good-free-to-paid-conversion"
+  },
+  {
+   "title": "CB Insights: why startups fail",
+   "url": "https://www.cbinsights.com/research/report/startup-failure-reasons-top/"
+  },
+  {
+   "title": "AppSumo: sell on AppSumo",
+   "url": "https://sell.appsumo.com/"
+  },
+  {
+   "title": "Ahrefs: AI Overviews reduce clicks",
+   "url": "https://ahrefs.com/blog/ai-overviews-reduce-clicks/"
+  },
+  {
+   "title": "Ahrefs: search traffic study",
+   "url": "https://ahrefs.com/blog/search-traffic-study/"
+  },
+  {
+   "title": "Wayback Machine: rezi.ai/pricing, July 2024",
+   "url": "https://web.archive.org/web/20240721073428/https://rezi.ai/pricing"
+  },
+  {
+   "title": "Wayback Machine: rezi.ai, October 2025",
+   "url": "https://web.archive.org/web/20251007112147/https://rezi.ai/"
+  }
+ ]
+}
