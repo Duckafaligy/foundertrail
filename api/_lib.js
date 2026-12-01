@@ -23,11 +23,12 @@ export function parseStories(text) {
 }
 
 // Provider priority: ANTHROPIC_API_KEY -> Claude (live web search); xai- key -> Grok (live web + X); any other key -> NVIDIA NIM (offline).
+const akey = () => process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY || '';
 const xkey = () => process.env.XAI_API_KEY || process.env.NVIDIA_API_KEY || '';
-export const provider = () => process.env.ANTHROPIC_API_KEY ? 'anthropic' : xkey().startsWith('xai-') ? 'xai' : xkey() ? 'nvidia' : null;
+export const provider = () => akey() ? 'anthropic' : xkey().startsWith('xai-') ? 'xai' : xkey() ? 'nvidia' : null;
 export const isLive = () => provider() === 'anthropic' || provider() === 'xai';
 export const hasKey = () => !!provider();
-export const modelName = () => ({ anthropic: 'claude-opus-5-5', xai: process.env.XAI_MODEL || 'grok-4.7', nvidia: process.env.NIM_MODEL || 'moonshotai/kimi-k3.1-pro' })[provider()] || null;
+export const modelName = () => ({ anthropic: process.env.CLAUDE_MODEL || 'claude-opus-5', xai: process.env.XAI_MODEL || 'grok-4.7', nvidia: process.env.NIM_MODEL || 'moonshotai/kimi-k3.1-pro' })[provider()] || null;
 
 const OFFLINE = `IMPORTANT: live web and X search are OFF for this answer. Use only the LaunchVault data given here and your own training knowledge. Mark every number that does not come from LaunchVault as "Estimate" or "Couldn't verify" and say it is from memory, not checked live. Do not output any URL except launchvault.ca URLs given here; leave links empty. If you write a "reply", it must say in one short sentence that this answer uses LaunchVault data and model knowledge, not live search.`;
 
@@ -36,18 +37,19 @@ let claude;
 
 // Claude: web search + fetch, server-side fallback on refusal, pause_turn resume. Returns the JSON and every URL Claude actually saw.
 async function askClaude(msgs) {
-  claude ??= new Anthropic();
+  claude ??= new Anthropic({ apiKey: akey() });
+  const model = modelName();
   const system = msgs.filter((m) => m.role === 'system').map((m) => m.content).join('\n\n');
   const messages = msgs.filter((m) => m.role !== 'system');
   const seen = new Map();
   let msg;
   for (let turn = 0; turn < 4; turn++) {
     msg = await claude.beta.messages.stream({
-      model: 'claude-opus-5-5',
+      model,
       max_tokens: 16000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      output_config: { effort: 'low' },
+      // Haiku has no server-side refusal fallback; every other current model does.
+      ...(model.includes('haiku') ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }),
+      output_config: { effort: process.env.CLAUDE_EFFORT || 'medium' },
       system,
       messages,
       tools: [
