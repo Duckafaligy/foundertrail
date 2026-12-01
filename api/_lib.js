@@ -21,14 +21,14 @@ export function parseStories(text) {
   });
 }
 
-export async function grok(prompt) {
+export async function grok(input) { // input: prompt string or [{role, content}]
   if (!process.env.XAI_API_KEY) throw new Error('XAI_API_KEY is not set.');
   const r = await fetch('https://api.x.ai/v1/responses', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.XAI_API_KEY}` },
     body: JSON.stringify({
       model: process.env.XAI_MODEL || 'grok-4.7',
-      input: [{ role: 'user', content: prompt }],
+      input: typeof input === 'string' ? [{ role: 'user', content: input }] : input,
       tools: [{ type: 'web_search' }, { type: 'x_search' }],
     }),
   });
@@ -39,9 +39,16 @@ export async function grok(prompt) {
   return JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
 }
 
+// Story LaunchVault already checked that the text mentions, if any.
+export function findKnown(stories, text) {
+  const t = text.toLowerCase();
+  return stories.find((x) => t.includes(x.company.toLowerCase()) || t.includes(x.slug.replace(/-/g, ' ')));
+}
+
 if (process.argv[1]?.endsWith('_lib.js')) { // self-check: node api/_lib.js
   const s = parseStories(await llmsTxt());
   const p = s.find((x) => x.slug === 'postiz');
   console.assert(s.length >= 10 && p.company === 'Postiz' && p.mrr_display && p.verdict_label === 'Verified', 'parse failed', p);
-  console.log(s.length, 'stories ok', p);
+  console.assert(findKnown(s, 'how did postiz grow?')?.slug === 'postiz' && !findKnown(s, 'tell me about stripe'), 'findKnown failed');
+  console.log(s.length, 'stories ok');
 }
