@@ -11,13 +11,69 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="skins.css">
+<link rel="stylesheet" href="playbook.css">
 </head>
-<body>
+<body class="on-land">
+<div id="ftbg" aria-hidden="true"><i></i><i></i></div>
+
+<main class="land" id="land">
+  <header class="lnav">
+    <a class="lmark" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 23 L13 16 L18 19 L26 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>FounderTrail</a>
+    <button type="button" class="btn btn-go" data-go="app">Dashboard</button>
+  </header>
+
+  <section class="lhero">
+    <h1>Ask how any startup <em>really</em> grew.</h1>
+    <p>Name a company. You get the moves it made, the numbers we could check, and what you could copy this week.</p>
+    <div class="lhero-act"><button type="button" class="btn btn-primary" data-go="app">Open the dashboard</button><span class="lhero-note">Researched live on the web and on X.</span></div>
+    <div class="lhero-voice" id="landVoice"></div>
+  </section>
+
+  <section class="sec reveal" id="landStart">
+    <div class="sec-head"><div>
+      <h2>Four trails already walked</h2>
+      <p class="sec-sub">Pick one to see the moves, the numbers we could check, and what held up.</p>
+    </div></div>
+    <div class="scards" data-starters></div>
+  </section>
+
+  <section class="sec reveal">
+    <div class="sec-head"><div>
+      <h2>Every number carries its evidence</h2>
+      <p class="sec-sub">Seven labels, one job each. Open one to see what it means.</p>
+    </div></div>
+    <div class="exp" id="evidList"></div>
+  </section>
+
+  <section class="sec reveal">
+    <div class="sec-head"><div><h2>How it works</h2></div></div>
+    <ol class="steps3">
+      <li><span class="s3-n">1</span><b>You ask</b><span>Type or say a company name, or a question about one.</span></li>
+      <li><span class="s3-n">2</span><b>It searches</b><span>The web and X, then it reads the pages it found.</span></li>
+      <li><span class="s3-n">3</span><b>You get the trail</b><span>What they did, what checks out, and three things to try this week.</span></li>
+    </ol>
+  </section>
+
+  <section class="sec reveal">
+    <div class="sec-head"><div><h2>Questions</h2></div></div>
+    <div class="faq" id="faq"></div>
+  </section>
+
+  <section class="lend reveal">
+    <h2>Pick a company and start.</h2>
+    <button type="button" class="btn btn-primary" data-go="app">Open the dashboard</button>
+  </section>
+</main>
 <aside class="side" id="side" aria-label="Chats">
   <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 23 L13 16 L18 19 L26 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>FounderTrail</a>
   <button type="button" class="new" id="newChat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>New chat</button>
   <nav class="history" id="history"></nav>
-  <p class="side-foot">Researched live on the web</p>
+  <div class="side-bottom">
+    <button type="button" class="srow" id="playbookBtn"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.2 6h5.6M5.2 8.6h5.6M5.2 11.2h3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Playbook</button>
+    <button type="button" class="srow" id="settingsBtn" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M12.5 3.5l-1.3 1.3M4.8 11.2l-1.3 1.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Settings</button>
+    <p class="side-foot">Researched live on the web</p>
+  </div>
 </aside>
 <div class="scrim" id="scrim"></div>
 
@@ -27,6 +83,48 @@
     <span class="bar-title">FounderTrail</span>
     <button type="button" class="icon" id="newChat2" aria-label="New chat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </header>
+
+  <main class="home" id="home">
+    <div class="home-in">
+      <section class="hero reveal">
+        <h1>How did they <em>really</em> grow?</h1>
+        <p>Ask about any startup. You'll get what they did, what checks out, and what you could try this week.</p>
+        <div class="hero-voice" id="homeVoice"></div>
+      </section>
+
+      <section class="sec reveal" id="startSec">
+        <div class="sec-head">
+          <div>
+            <h2>Four trails already walked</h2>
+            <p class="sec-sub">Pick one to see the moves, the numbers we could check, and what held up.</p>
+          </div>
+        </div>
+        <div class="scards" data-starters></div>
+      </section>
+
+      <section class="sec reveal" id="storiesSec" hidden>
+        <div class="sec-head">
+          <h2>Checked by LaunchVault</h2>
+          <div class="find">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <label for="storyFind" class="sr">Filter stories</label>
+            <input id="storyFind" type="search" placeholder="Filter by company" autocomplete="off">
+          </div>
+        </div>
+        <div class="grid" id="stories"></div>
+        <p class="sec-none" id="storiesNone" hidden>Nothing matches that yet. Ask about it instead.</p>
+      </section>
+
+      <section class="sec reveal" id="trendsSec">
+        <div class="sec-head">
+          <h2>Revenue claims on X right now</h2>
+          <button type="button" class="btn" id="trendsBtn">Check X</button>
+        </div>
+        <p class="sec-sub" id="trendsSub">Live X search, so it takes a moment. Nothing here is verified until you ask about it.</p>
+        <div class="boxes" id="trends"></div>
+      </section>
+    </div>
+  </main>
 
   <main class="chat" id="chat">
     <div class="log" id="log" aria-live="polite"></div>
@@ -53,7 +151,20 @@
   </main>
 </div>
 
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-scrim" data-close></div>
+  <div class="sheet-box">
+    <header class="sheet-head">
+      <h2 id="sheetTitle">Theme UI</h2>
+      <button type="button" class="icon" data-close aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
 <script src="voice.js"></script>
+<script src="dot.js"></script>
+<script src="playbook.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

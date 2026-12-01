@@ -1,0 +1,108 @@
+/* FounderTrail skins + Dot.
+   Load after style.css. Two skins, switched by data-skin on <html> (window.FTSkin in dot.js):
+     vault  - the dark Vault look of style.css; only the few things a skin has to own are set here.
+     timbit - the same family, warmer: softer surfaces, rounder radii, the glazed-treat palette for accents. Dot shows here.
+   Everything for the character is namespaced .ftdot-* so it can't collide with the app. */
+
+/* ============================== skin: vault (default) ============================== */
+:root,:root[data-skin=vault]{
+  --skin-accent:var(--ember); --skin-accent-s:var(--ember-s); --skin-accent-2:var(--ember);
+  --skin-r:18px;                                     /* the skin's "card" radius */
+}
+:root[data-skin=vault] .ftdot{display:none}           /* Dot is part of the timbit skin only */
+
+/* ============================== skin: timbit ============================== */
+:root[data-skin=timbit]{
+  --honey:#DE9440; --glaze:#F3C27A; --choc:#96613F;
+  --skin-accent:var(--honey); --skin-accent-s:rgba(222,148,64,.15); --skin-accent-2:var(--glaze);
+  --skin-r:22px;
+  --bg:#09080A; --side:#0E0C0E; --card:#15131A; --card2:#1B1820;    /* near #131319/#15151C, a touch warm */
+  --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.06);
+  --ink:#F6F1EA; --text:rgba(246,241,234,.82); --muted:rgba(246,241,234,.56);
+  --ember:var(--honey); --ember-s:var(--skin-accent-s);              /* the app's accent token, re-pointed */
+}
+:root[data-skin=timbit] :focus-visible{outline-color:var(--glaze)}
+:root[data-skin=timbit] .empty h1 em{color:var(--glaze)}
+:root[data-skin=timbit] .ask{border-radius:26px;background:var(--card2)}
+:root[data-skin=timbit] .ask:focus-within{border-color:var(--glaze);box-shadow:0 0 0 4px rgba(243,194,122,.14)}
+:root[data-skin=timbit] .ask button{border-radius:999px;background:var(--honey);color:#1A1208}
+:root[data-skin=timbit] .chip:hover{border-color:var(--glaze);background:var(--skin-accent-s)}
+:root[data-skin=timbit] .bubble{border-radius:var(--skin-r) var(--skin-r) 8px var(--skin-r);background:var(--card2)}
+:root[data-skin=timbit] .new,:root[data-skin=timbit] .icon{border-radius:14px}
+:root[data-skin=timbit] .vid,:root[data-skin=timbit] .lcard,:root[data-skin=timbit] .lv-card{border-radius:var(--skin-r)}
+:root[data-skin=timbit] .lv{border-color:rgba(222,148,64,.4);background:linear-gradient(180deg,rgba(222,148,64,.09),rgba(150,97,63,.03))}
+:root[data-skin=timbit] .lv-mark{background:var(--choc);color:var(--glaze)}
+:root[data-skin=timbit] .steps li.on::before{border-color:var(--glaze);border-top-color:transparent}
+:root[data-skin=timbit] .e-claimed,:root[data-skin=timbit] .e-estimate{color:var(--glaze);border-color:rgba(243,194,122,.6)}
+
+/* ============================== Dot ============================== */
+/* no transform/filter on .ftdot itself: it must stay the containing block for the fixed panel on phones */
+.ftdot{position:fixed;z-index:70;right:24px;bottom:calc(var(--ftdot-dock,0px) + 24px);width:68px;height:68px;touch-action:none}
+.ftdot-b{display:block;width:68px;height:68px;padding:0;border:0;background:none;cursor:grab;border-radius:50%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));transition:transform .25s cubic-bezier(.2,1.3,.3,1);animation:ftdotIn .5s cubic-bezier(.2,1.3,.3,1) backwards}
+.ftdot-b svg{display:block;width:100%;height:100%;animation:ftdotBob 4.2s ease-in-out infinite}
+.ftdot-b:hover{transform:scale(1.07) rotate(-4deg)}
+.ftdot-b:focus-visible{outline:2px solid var(--glaze,#F3C27A);outline-offset:4px}
+.ftdot.drag .ftdot-b{cursor:grabbing;transform:scale(1.12) rotate(6deg)}
+.ftdot.drag .ftdot-b svg{animation:none}
+.ftdot-eye{transform-box:fill-box;transform-origin:50% 50%;animation:ftdotBlink 5.5s infinite;transition:translate .3s cubic-bezier(.3,1.3,.5,1)}
+.ftdot-glint{transform-box:fill-box;transform-origin:50% 50%;transform:translate(var(--ex,2px),var(--ey,-2.8px));transition:transform .3s cubic-bezier(.3,1.3,.5,1)}
+.ftdot-spark{transform-box:fill-box;transform-origin:50% 50%;opacity:0;transition:opacity .25s}
+.ftdot-cheek,.ftdot-glaze{transition:translate .3s cubic-bezier(.3,1.3,.5,1),transform .3s cubic-bezier(.3,1.3,.5,1)}
+.ftdot-glaze{transform-box:fill-box;transform-origin:50% 0}
+.ftdot-oh{display:none}
+
+.ftdot[data-mood=listening] .ftdot-eye{animation:ftdotWide .38s cubic-bezier(.3,1.6,.5,1) both,ftdotBlinkBig 4.6s .4s infinite}
+.ftdot[data-mood=listening] .ftdot-eye.l{translate:-1px 0}
+.ftdot[data-mood=listening] .ftdot-eye.r{translate:1px 0}
+.ftdot[data-mood=listening] .ftdot-glint{transform:translate(var(--ex,1.98px),var(--ey,-2.75px));animation:ftdotGlint 1.8s ease-in-out infinite}
+.ftdot[data-mood=listening] .ftdot-spark{opacity:1;animation:ftdotTwinkle 1.8s .45s ease-in-out infinite}
+.ftdot[data-mood=listening] .ftdot-cheek.l{translate:-2px 2px}
+.ftdot[data-mood=listening] .ftdot-cheek.r{translate:2px 2px}
+.ftdot[data-mood=listening] .ftdot-smile{display:none}
+.ftdot[data-mood=listening] .ftdot-oh{display:block;animation:ftdotOh .3s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
+.ftdot[data-mood=listening] .ftdot-glaze{transform:scaleY(.94)}
+.ftdot[data-mood=listening] .ftdot-b{transform:scale(1.08) rotate(-5deg)}
+.ftdot[data-mood=listening] .ftdot-b svg{animation:ftdotPerk .45s cubic-bezier(.3,1.5,.5,1),ftdotBob 2.4s .45s ease-in-out infinite}
+.ftdot[data-mood=thinking] .ftdot-glint{transform:translate(1.5px,-4px)}
+.ftdot[data-mood=thinking] .ftdot-b svg{animation:ftdotThink .9s ease-in-out infinite}
+
+.ftdot-p{position:absolute;width:320px;padding:14px;border-radius:var(--skin-r,18px);background:#15131A;box-shadow:0 24px 60px -18px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.1);display:flex;flex-direction:column;gap:10px;animation:ftdotPop .28s cubic-bezier(.2,1.2,.3,1) both}
+.ftdot-p[hidden]{display:none}
+.ftdot-p[data-x=l]{right:calc(100% + 10px)}
+.ftdot-p[data-x=r]{left:calc(100% + 10px)}
+.ftdot-p[data-y=u]{bottom:0;transform-origin:100% 100%}
+.ftdot-p[data-y=d]{top:0;transform-origin:0 0}
+.ftdot-say{margin:0;font:500 14px/20px Geist,system-ui,sans-serif;color:#F6F1EA}
+.ftdot-p form{display:flex;gap:8px;align-items:center;height:44px;padding:0 4px 0 16px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .15s,background-color .15s}
+.ftdot-p form:focus-within{box-shadow:inset 0 0 0 1.5px var(--glaze,#F3C27A)}
+.ftdot-p input{flex:1;min-width:0;height:36px;min-height:0;padding:0;margin:0;border:0;border-radius:0;outline:0;background:none;box-shadow:none;font:400 14px/36px Geist,system-ui,sans-serif;color:#F6F1EA;caret-color:var(--glaze,#F3C27A)}
+.ftdot-p input::placeholder{color:rgba(246,241,234,.45)}
+.ftdot-p input:focus,.ftdot-p input:focus-visible{outline:0;box-shadow:none}
+.ftdot-p form button{flex:none;display:grid;place-items:center;width:36px;height:36px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--honey,#DE9440);color:#1A1208;cursor:pointer;transition:transform .15s,filter .15s}
+.ftdot-p form button:hover{filter:brightness(1.08);transform:scale(1.06)}
+.ftdot-fl{display:flex;gap:4px}
+.ftdot-fl button{display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);cursor:pointer;transition:background-color .15s,transform .2s cubic-bezier(.16,1,.3,1)}
+.ftdot-fl button:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+.ftdot-fl button[aria-checked=true]{background:rgba(222,148,64,.18);box-shadow:inset 0 0 0 1.5px var(--honey,#DE9440)}
+.ftdot-fl button svg{width:26px;height:26px}
+
+@keyframes ftdotIn{from{opacity:0;transform:translateY(20px) scale(.6)}}
+@keyframes ftdotPop{from{opacity:0;transform:scale(.9)}}
+@keyframes ftdotBob{50%{transform:translateY(-3px)}}
+@keyframes ftdotThink{50%{transform:translateY(-4px) rotate(4deg)}}
+@keyframes ftdotBlink{0%,94%,100%{scale:1 1}96.5%{scale:1 .1}}
+@keyframes ftdotWide{from{scale:1 1}to{scale:1.31 1.31}}
+@keyframes ftdotBlinkBig{0%,93%,100%{scale:1.31 1.31}96%{scale:1.31 .12}}
+@keyframes ftdotGlint{0%,100%{scale:1.05}50%{scale:1.2}}
+@keyframes ftdotTwinkle{0%,100%{scale:.85;opacity:.75}50%{scale:1.2;opacity:1}}
+@keyframes ftdotOh{from{scale:.2}to{scale:1}}
+@keyframes ftdotPerk{0%{transform:none}45%{transform:translateY(-7px)}100%{transform:none}}
+
+@media (max-width:720px){
+  .ftdot{right:14px;bottom:calc(var(--ftdot-dock,0px) + 20px + env(safe-area-inset-bottom));left:auto!important;top:auto!important;width:54px;height:54px}
+  .ftdot-b{width:54px;height:54px;cursor:pointer}
+  .ftdot-p{position:fixed;left:12px!important;right:12px!important;top:auto!important;bottom:calc(var(--ftdot-dock,0px) + 86px + env(safe-area-inset-bottom))!important;width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .ftdot,.ftdot-b,.ftdot-b svg,.ftdot-eye,.ftdot-p,.ftdot-glint,.ftdot-spark,.ftdot-oh{animation:none!important}
+}
