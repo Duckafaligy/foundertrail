@@ -1,4 +1,4 @@
-import { grok, llmsTxt, parseStories, findKnown } from './_lib.js';
+import { grok, hasKey, isLive, llmsTxt, parseStories, findKnown } from './_lib.js';
 import { PROMPT, groundLine } from './breakdown.js';
 
 // POST {messages:[{role,content}]} -> {reply, breakdown?}. Grok with live web + X search; follow-ups keep context.
@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     .filter((m) => (m?.role === 'user' || m?.role === 'assistant') && typeof m.content === 'string')
     .map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
   if (!clean.length || clean.at(-1).role !== 'user') return res.status(400).json({ error: 'Send messages ending with a user message.' });
-  if (!process.env.XAI_API_KEY) return res.status(500).json({ error: 'XAI_API_KEY is not set.' });
+  if (!hasKey()) return res.status(500).json({ error: 'No AI key is set.' });
 
   try {
     const stories = parseStories(await llmsTxt().catch(() => ''));
@@ -31,9 +31,12 @@ export default async function handler(req, res) {
     const lessons = slugs.map((sl) => stories.find((x) => x.slug === sl)).filter(Boolean).slice(0, 3)
       .map((x) => ({ title: x.headline, url: x.blogUrl, summary: `${x.summary} ${x.metric_label}: ${x.mrr_display} (${x.verdict_label}, ${x.date}).` }));
     // ponytail: links are trusted from Grok's search; the frontend's /api/unfurl call is the liveness check (hide cards that fail).
-    const links = (Array.isArray(out.links) ? out.links : []).filter((l) => /^https?:\/\/[^\s]+$/.test(l?.url || '') && ['video', 'social', 'article', 'site'].includes(l.kind))
+    const links = (isLive() && Array.isArray(out.links) ? out.links : []).filter((l) => /^https?:\/\/[^\s]+$/.test(l?.url || '') && ['video', 'social', 'article', 'site'].includes(l.kind))
       .slice(0, 6).map(({ url, kind, title, note }) => ({ url, kind, title: String(title || ''), note: String(note || '') }));
-    return res.status(200).json({ reply: String(out.reply || ''), breakdown: out.breakdown || undefined, lessons, links });
+    const breakdown = out.breakdown || undefined;
+    if (breakdown && !isLive() && Array.isArray(breakdown.sources)) // offline: only keep sources we know are real
+      breakdown.sources = breakdown.sources.filter((x) => /^https:\/\/www\.launchvault\.ca\//.test(x?.url || ''));
+    return res.status(200).json({ reply: String(out.reply || ''), breakdown, lessons, links, live: isLive() });
   } catch (e) {
     return res.status(502).json({ error: 'Chat failed: ' + e.message });
   }

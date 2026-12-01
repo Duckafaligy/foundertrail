@@ -21,21 +21,38 @@ export function parseStories(text) {
   });
 }
 
+// Which AI is behind the key. An NVIDIA key (nvapi-...) has no live web/X search, so answers are marked offline.
+const key = () => process.env.XAI_API_KEY || process.env.NVIDIA_API_KEY || '';
+export const isLive = () => key().startsWith('xai-');
+export const hasKey = () => !!key();
+
+const OFFLINE = `IMPORTANT: live web and X search are OFF for this answer. Use only the LaunchVault data given here and your own training knowledge. Mark every number that does not come from LaunchVault as "Estimate" or "Couldn't verify" and say it is from memory, not checked live. Do not output any URL except launchvault.ca URLs given here; leave links empty. If you write a "reply", it must say in one short sentence that this answer uses LaunchVault data and model knowledge, not live search.`;
+
 export async function grok(input) { // input: prompt string or [{role, content}]
-  if (!process.env.XAI_API_KEY) throw new Error('XAI_API_KEY is not set.');
-  const r = await fetch('https://api.x.ai/v1/responses', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.XAI_API_KEY}` },
-    body: JSON.stringify({
-      model: process.env.XAI_MODEL || 'grok-4.7',
-      input: typeof input === 'string' ? [{ role: 'user', content: input }] : input,
-      tools: [{ type: 'web_search' }, { type: 'x_search' }],
-    }),
-  });
-  const data = await r.json();
-  if (!r.ok) throw new Error(data?.error?.message || data?.error || `Grok error ${r.status}`);
-  const text = data.output_text ?? (data.output || []).filter((o) => o.type === 'message')
-    .flatMap((o) => o.content || []).map((c) => c.text || '').join('');
+  if (!hasKey()) throw new Error('No AI key is set.');
+  let msgs = typeof input === 'string' ? [{ role: 'user', content: input }] : input;
+  let r, text;
+  if (isLive()) {
+    r = await fetch('https://api.x.ai/v1/responses', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key()}` },
+      body: JSON.stringify({ model: process.env.XAI_MODEL || 'grok-4.7', input: msgs, tools: [{ type: 'web_search' }, { type: 'x_search' }] }),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data?.error?.message || data?.error || `Grok error ${r.status}`);
+    text = data.output_text ?? (data.output || []).filter((o) => o.type === 'message')
+      .flatMap((o) => o.content || []).map((c) => c.text || '').join('');
+  } else {
+    msgs = [{ role: 'system', content: OFFLINE }, ...msgs];
+    r = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key()}` },
+      body: JSON.stringify({ model: process.env.NIM_MODEL || 'moonshotai/kimi-k3.1-pro', messages: msgs, max_tokens: 4096, temperature: 0.3 }),
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data?.detail || data?.error?.message || data?.error || `NVIDIA error ${r.status}`);
+    text = (data.choices?.[0]?.message?.content || '').replace(/^[\s\S]*<\/think>/, '');
+  }
   return JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
 }
 
