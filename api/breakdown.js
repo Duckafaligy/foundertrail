@@ -4,7 +4,7 @@ const PROMPT = (company) => `Research the startup "${company}" using web search 
 
 Return ONLY a JSON object, no markdown, matching exactly:
 {"company":string,"url":string,"one_liner":string,
-"stats":[{"label":string,"value":string,"kind":"verified"|"claimed"|"estimate","label":"Verified"|"Live"|"Wayback"|"Claimed"|"Sources differ"|"Couldn't verify"|"Estimate","source":string}],
+"stats":[{"label":string,"value":string,"kind":"verified"|"claimed"|"estimate","evidence":"Verified"|"Live"|"Wayback"|"Claimed"|"Sources differ"|"Couldn't verify"|"Estimate","source":string}],
 "timeline":[{"date":"YYYY-MM","event":string,"metric":number|null,"metric_label":string|null}],
 "moves":[{"title":string,"detail":string}],
 "fact_check":[{"claim":string,"finding":string,"status":"verified"|"couldn't verify"|"differs"}],
